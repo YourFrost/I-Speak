@@ -10,7 +10,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { bootstrap, type AppContext } from '@/app/bootstrap';
+import { bootstrap, type AppContext } from '@/bootstrap';
 import { getCard, listDue } from '@/db/cards';
 import {
   buildTranslate,

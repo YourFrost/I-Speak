@@ -1,4 +1,4 @@
-import { loadBundledPacks } from '../../packs';
+import { loadBundledPacks } from '../packs';
 import { getDb } from '@/db/expoDb';
 import { installPack } from '@/packs/install';
 import type { Db } from '@/db/db';

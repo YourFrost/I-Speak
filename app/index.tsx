@@ -1,7 +1,7 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { bootstrap } from '@/app/bootstrap';
+import { bootstrap } from '@/bootstrap';
 import { countDue } from '@/db/cards';
 import { Button } from '@/ui/Button';
 import { useTheme } from '@/ui/theme';
