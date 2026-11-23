@@ -42,3 +42,9 @@ Secrets GitHub à créer : `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD
 - `src/packs/` : format de pack, validation, installation en base. `packs/` : les packs embarqués.
 - `src/db/` : SQLite (migrations versionnées). Les tests utilisent `node:sqlite` en mémoire, sans téléphone.
 - `app/` : écrans (Expo Router).
+
+## Récupérer l'APK
+
+1. GitHub → onglet **Actions** → workflow **Build APK** → ouvrir le dernier run **réussi** (coche verte).
+2. En bas de la page : section **Artifacts** → télécharger `i-speak-apk` (zip contenant `app-release.apk`).
+3. Si un run est annulé ou si « Re-run » n'est pas proposé, il suffit d'un nouveau push sur la branche : le workflow se relance seul.
