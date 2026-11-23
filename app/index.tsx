@@ -1,42 +1,61 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { bootstrap } from '@/bootstrap';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { bootstrap, type AppContext } from '@/bootstrap';
 import { countDue } from '@/db/cards';
+import { countLearningWords, countRetainedWords } from '@/engine/progress/retained';
 import { Button } from '@/ui/Button';
 import { useTheme } from '@/ui/theme';
+import { VoiceBanner } from '@/ui/VoiceBanner';
 
 export default function Home() {
   const t = useTheme();
   const router = useRouter();
-  const [due, setDue] = useState<number | null>(null);
+  const [ctx, setCtx] = useState<AppContext | null>(null);
+  const [stats, setStats] = useState<{ due: number; retained: number; learning: number } | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       bootstrap()
-        .then(async (c) => setDue(await countDue(c.db, c.lang, Date.now())))
+        .then(async (c) => {
+          setCtx(c);
+          setStats({
+            due: await countDue(c.db, c.lang, Date.now()),
+            retained: await countRetainedWords(c.db, c.lang),
+            learning: await countLearningWords(c.db, c.lang),
+          });
+        })
         .catch((e) => setError(String(e)));
     }, []),
   );
 
   if (error) return <Text style={[s.center, { color: t.bad }]}>{error}</Text>;
-  if (due === null) return <ActivityIndicator style={s.center} />;
+  if (!ctx || !stats) return <ActivityIndicator style={s.center} />;
   return (
-    <View style={s.wrap}>
-      <Text style={[s.big, { color: t.text }]}>{due}</Text>
-      <Text style={[s.sub, { color: t.muted }]}>
-        {due === 0 ? 'aucune révision due' : due === 1 ? 'révision due' : 'révisions dues'}
-      </Text>
-      <View style={{ height: 32 }} />
+    <ScrollView contentContainerStyle={s.wrap}>
+      <VoiceBanner locale={ctx.ttsLocale} languageName={ctx.languageName} />
+      <View style={{ alignItems: 'center', marginVertical: 24 }}>
+        <Text style={[s.big, { color: t.text }]}>{stats.retained}</Text>
+        <Text style={[s.sub, { color: t.text }]}>
+          {stats.retained <= 1 ? 'mot retenu' : 'mots retenus'}
+        </Text>
+        <Text style={[s.small, { color: t.muted }]}>
+          {stats.learning} en cours d’apprentissage · {stats.due} révision{stats.due > 1 ? 's' : ''}{' '}
+          due{stats.due > 1 ? 's' : ''}
+        </Text>
+      </View>
       <Button label="Commencer la session" onPress={() => router.push('/review')} />
-    </View>
+    </ScrollView>
   );
 }
 
 const s = StyleSheet.create({
-  wrap: { flex: 1, padding: 24, justifyContent: 'center' },
+  wrap: { flexGrow: 1, padding: 24, justifyContent: 'center', gap: 12 },
   center: { flex: 1, textAlign: 'center', textAlignVertical: 'center', padding: 24 },
-  big: { fontSize: 72, fontWeight: '700', textAlign: 'center' },
-  sub: { fontSize: 18, textAlign: 'center' },
+  big: { fontSize: 72, fontWeight: '700' },
+  sub: { fontSize: 22, fontWeight: '600' },
+  small: { fontSize: 15, marginTop: 8, textAlign: 'center' },
 });

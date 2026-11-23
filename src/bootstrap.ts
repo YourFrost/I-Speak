@@ -7,11 +7,12 @@ export interface AppContext {
   db: Db;
   lang: string;
   ttsLocale: string;
+  languageName: string;
 }
 
 let ctx: Promise<AppContext> | null = null;
 
-/** Ouvre la base, installe/met à jour les packs embarqués, renvoie la langue active (jalon 1 : la première). */
+/** Ouvre la base, installe/met à jour les packs embarqués, renvoie la langue active (pour l'instant : la première). */
 export function bootstrap(): Promise<AppContext> {
   ctx ??= (async () => {
     const db = await getDb();
@@ -23,7 +24,8 @@ export function bootstrap(): Promise<AppContext> {
       );
       if (cur?.pack_version !== p.packVersion) await installPack(db, p);
     }
-    return { db, lang: packs[0].meta.lang, ttsLocale: packs[0].meta.ttsLocale };
+    const p = packs[0];
+    return { db, lang: p.meta.lang, ttsLocale: p.meta.ttsLocale, languageName: p.meta.nativeName };
   })();
   return ctx;
 }

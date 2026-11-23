@@ -3,7 +3,7 @@
 Application Android d'apprentissage de langues : gratuite, sans pub, hors ligne, sans compte.
 Répétition espacée (FSRS), rappel actif, phrases en contexte. Première langue : l'italien (pour francophones).
 
-> État : jalon 1 (moteur de révision + exercice de traduction, avec un petit pack de test de 24 mots / 26 phrases).
+> État : jalon 2 (session complète : révisions, nouveautés, 5 types d'exercices, audio, écoute finale, mots retenus), avec un petit pack de test de 24 mots / 26 phrases.
 
 ## Développement
 
@@ -42,6 +42,16 @@ Secrets GitHub à créer : `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD
 - `src/packs/` : format de pack, validation, installation en base. `packs/` : les packs embarqués.
 - `src/db/` : SQLite (migrations versionnées). Les tests utilisent `node:sqlite` en mémoire, sans téléphone.
 - `app/` : écrans (Expo Router).
+
+## Checklist de test sur téléphone — jalon 2
+
+1. Accueil : « 0 mot retenu », bouton « Commencer la session ». Si le téléphone n'a pas de voix italienne, un encadré orange propose de l'installer.
+2. Première session : chaque nouvelle phrase est lue à voix haute automatiquement ; boutons « Écouter » et « Lentement ».
+3. Les jours suivants (ou après avoir laissé passer l'échéance) les révisions alternent : phrase à trou, dictée (le texte n'est pas affiché), shadowing (répète à voix haute puis « À revoir / Bien / Facile »), traduction.
+4. En fin de session : une courte écoute de phrases déjà vues (texte masqué par défaut), puis l'écran de fin.
+5. Un mot devient « retenu » quand sa stabilité FSRS atteint 21 jours : au début le compteur reste à 0, c'est normal.
+
+L'APK ne cible que les téléphones 64 bits ARM (tous les modèles récents) pour compiler plus vite.
 
 ## Récupérer l'APK
 

@@ -11,112 +11,198 @@ import {
   View,
 } from 'react-native';
 import { bootstrap, type AppContext } from '@/bootstrap';
-import { getCard, listDue } from '@/db/cards';
-import {
-  buildTranslate,
-  gradeTranslate,
-  type SentenceData,
-  type TranslateExercise,
-} from '@/engine/exercises/translate';
-import type { DiffOp, Grade } from '@/engine/grading/grade';
-import { createScheduler } from '@/engine/scheduler/scheduler';
-import { pickNewFromDb } from '@/engine/session/pickNew';
+import { buildCloze, gradeCloze } from '@/engine/exercises/cloze';
+import { buildDictation, gradeDictation } from '@/engine/exercises/dictation';
+import { SHADOWING_CHOICES } from '@/engine/exercises/shadowing';
+import { buildTranslate, gradeTranslate } from '@/engine/exercises/translate';
+import type { Grade } from '@/engine/grading/grade';
+import { now } from '@/engine/clock';
+import { createScheduler, type AppRating } from '@/engine/scheduler/scheduler';
+import { buildSession, type SessionItem } from '@/engine/session/build';
+import { buildListening, listRecentLearned, type ListeningItem } from '@/engine/session/listening';
 import { recordReview } from '@/engine/session/review';
+import { speak, speakAll, stopSpeaking } from '@/tts/tts';
 import { Button } from '@/ui/Button';
-import { useTheme, type Theme } from '@/ui/theme';
+import { Feedback } from '@/ui/Feedback';
+import { SpeakButtons } from '@/ui/SpeakButtons';
+import { useTheme } from '@/ui/theme';
 
-const NEW_PER_SESSION = 5; // jalon 1 : fixe ; dépendra du temps quotidien au jalon 3
 const sched = createScheduler();
 
-interface Item {
-  sentence: SentenceData;
-  isNew: boolean;
-  /** Déjà noté dans cette session : une nouvelle tentative ne compte plus. */
-  recorded: boolean;
-}
+type Phase = 'intro' | 'ask' | 'result';
+type Stage = 'items' | 'listening' | 'end';
 
-export default function Review() {
+const phaseFor = (it?: SessionItem): Phase => (it?.isNew ? 'intro' : 'ask');
+
+export default function Session() {
   const t = useTheme();
   const router = useRouter();
   const [ctx, setCtx] = useState<AppContext | null>(null);
-  const [queue, setQueue] = useState<Item[] | null>(null);
-  const [phase, setPhase] = useState<'intro' | 'ask' | 'result'>('ask');
+  const [queue, setQueue] = useState<SessionItem[] | null>(null);
+  const [stage, setStage] = useState<Stage>('items');
+  const [phase, setPhase] = useState<Phase>('ask');
   const [input, setInput] = useState('');
-  const [result, setResult] = useState<Grade | null>(null);
+  const [result, setResult] = useState<{ grade: Grade; answer: string } | null>(null);
   const [done, setDone] = useState(0);
+  const [listening, setListening] = useState<ListeningItem | null>(null);
+  const [showText, setShowText] = useState(false);
   const startedAt = useRef(0);
 
   useEffect(() => {
     (async () => {
       const c = await bootstrap();
-      const now = Date.now();
-      const dueIds = (await listDue(c.db, c.lang, now)).map((r) => r.sentence_id);
-      const newIds = await pickNewFromDb(c.db, c.lang, NEW_PER_SESSION);
-      const load = async (id: string, isNew: boolean): Promise<Item> => ({
-        sentence: (await c.db.get<SentenceData>(
-          'SELECT id, text, fr FROM sentences WHERE lang=? AND id=?',
-          [c.lang, id],
-        ))!,
-        isNew,
-        recorded: false,
-      });
-      const items = [
-        ...(await Promise.all(dueIds.map((i) => load(i, false)))),
-        ...(await Promise.all(newIds.map((i) => load(i, true)))),
-      ];
+      const items = await buildSession(c.db, c.lang, now());
       setCtx(c);
       setQueue(items);
-      setPhase(items[0]?.isNew ? 'intro' : 'ask');
-      startedAt.current = Date.now();
+      setPhase(phaseFor(items[0]));
+      setStage(items.length ? 'items' : 'end');
+      startedAt.current = now();
     })();
+    return () => stopSpeaking();
   }, []);
 
+  const item = queue?.[0];
+
+  // Audio automatique : découverte, dictée, shadowing.
+  useEffect(() => {
+    if (!ctx || !item || stage !== 'items') return;
+    const auto =
+      phase === 'intro' ||
+      (phase === 'ask' && (item.kind === 'dictation' || item.kind === 'shadowing'));
+    if (auto) speak(item.sentence.text, ctx.ttsLocale);
+  }, [ctx, item?.sentence.id, item?.kind, phase, stage]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!ctx || !queue) return <ActivityIndicator style={{ flex: 1 }} />;
-  if (queue.length === 0) {
+
+  const goListening = async () => {
+    const l = buildListening(await listRecentLearned(ctx.db, ctx.lang, 4));
+    setListening(l);
+    setStage(l ? 'listening' : 'end');
+  };
+
+  const advance = async (requeue: boolean) => {
+    if (!item) return;
+    stopSpeaking();
+    const rest = queue.slice(1);
+    const nextQueue = requeue
+      ? [...rest, { ...item, kind: 'translate' as const, recorded: true, isNew: false }]
+      : rest;
+    if (!requeue) setDone((d) => d + 1);
+    setQueue(nextQueue);
+    setInput('');
+    setResult(null);
+    setPhase(phaseFor(nextQueue[0]));
+    startedAt.current = now();
+    if (nextQueue.length === 0) await goListening();
+  };
+
+  const record = async (rating: AppRating) => {
+    if (!item || item.recorded) return;
+    await recordReview(ctx.db, sched, {
+      lang: ctx.lang,
+      sentenceId: item.sentence.id,
+      rating,
+      exerciseType: item.kind,
+      now: now(),
+      durationMs: now() - startedAt.current,
+    });
+  };
+
+  const submitText = async () => {
+    if (!item) return;
+    const s = item.sentence;
+    let r: { grade: Grade; rating: AppRating };
+    let answer = s.text;
+    if (item.kind === 'cloze') {
+      const ex = buildCloze(s)!;
+      r = gradeCloze(ex, input);
+      answer = ex.answer;
+    } else if (item.kind === 'dictation') {
+      r = gradeDictation(buildDictation(s), input);
+    } else {
+      r = gradeTranslate(buildTranslate(s), input);
+    }
+    setResult({ grade: r.grade, answer });
+    setPhase('result');
+    await record(r.rating);
+  };
+
+  const rateShadowing = async (rating: AppRating) => {
+    await record(rating);
+    await advance(rating === 'again');
+  };
+
+  // ---------- Fin de session ----------
+  if (stage === 'end') {
     return (
       <View style={s.wrap}>
         <Text style={[s.title, { color: t.text }]}>
           {done > 0 ? 'Session terminée 🎉' : 'Rien à faire pour l’instant'}
         </Text>
-        <Text style={[s.muted, { color: t.muted }]}>{done} phrase(s) travaillée(s).</Text>
+        <Text style={[s.muted, { color: t.muted, textAlign: 'center' }]}>
+          {done} phrase(s) travaillée(s).
+        </Text>
         <View style={{ height: 24 }} />
         <Button label="Retour à l’accueil" onPress={() => router.back()} />
       </View>
     );
   }
 
-  const item = queue[0];
-  const ex: TranslateExercise = buildTranslate(item.sentence);
+  // ---------- Écoute finale ----------
+  if (stage === 'listening' && listening) {
+    return (
+      <ScrollView contentContainerStyle={s.wrap}>
+        <Text style={[s.muted, { color: t.muted }]}>Écoute · sans le texte d’abord</Text>
+        <Text style={[s.target, { color: t.text }]}>
+          Écoute ces phrases et essaie de les comprendre.
+        </Text>
+        <Button
+          label="▶ Lancer l’écoute"
+          onPress={() =>
+            speakAll(
+              listening.lines.map((l) => l.text),
+              ctx.ttsLocale,
+            )
+          }
+        />
+        <Button
+          label={showText ? 'Masquer le texte' : 'Afficher le texte'}
+          onPress={() => setShowText((v) => !v)}
+          secondary
+        />
+        {showText &&
+          listening.lines.map((l) => (
+            <View key={l.id} style={{ marginTop: 8 }}>
+              <Text style={[s.line, { color: t.text }]}>{l.text}</Text>
+              <Text style={[s.muted, { color: t.muted }]}>{l.fr}</Text>
+            </View>
+          ))}
+        <View style={{ height: 16 }} />
+        <Button
+          label="Terminer"
+          onPress={() => {
+            stopSpeaking();
+            setStage('end');
+          }}
+        />
+      </ScrollView>
+    );
+  }
 
-  const next = (requeue: boolean) => {
-    const rest = queue.slice(1);
-    const nextQueue = requeue ? [...rest, { ...item, recorded: true, isNew: false }] : rest;
-    if (!requeue) setDone((d) => d + 1);
-    setQueue(nextQueue);
-    setInput('');
-    setResult(null);
-    setPhase(nextQueue[0]?.isNew ? 'intro' : 'ask');
-    startedAt.current = Date.now();
-  };
+  if (!item) return <ActivityIndicator style={{ flex: 1 }} />;
 
-  const submit = async () => {
-    const { grade, rating } = gradeTranslate(ex, input);
-    setResult(grade);
-    setPhase('result');
-    if (!item.recorded) {
-      const card = await getCard(ctx.db, ctx.lang, item.sentence.id);
-      if (card) {
-        await recordReview(ctx.db, sched, {
-          lang: ctx.lang,
-          sentenceId: item.sentence.id,
-          rating,
-          exerciseType: ex.type,
-          now: Date.now(),
-          durationMs: Date.now() - startedAt.current,
-        });
-      }
-    }
-  };
+  // ---------- Exercices ----------
+  const kind = item.kind;
+  const cloze = kind === 'cloze' ? buildCloze(item.sentence) : null;
+  const header =
+    phase === 'intro'
+      ? 'Nouvelle phrase'
+      : {
+          translate: 'Traduis en italien',
+          cloze: 'Complète la phrase',
+          dictation: 'Écoute et écris',
+          shadowing: 'Écoute et répète à voix haute',
+        }[kind];
 
   return (
     <KeyboardAvoidingView
@@ -125,41 +211,79 @@ export default function Review() {
     >
       <ScrollView contentContainerStyle={s.wrap} keyboardShouldPersistTaps="handled">
         <Text style={[s.muted, { color: t.muted }]}>
-          {queue.length} restante(s) ·{' '}
-          {item.isNew && phase === 'intro' ? 'Nouvelle phrase' : 'Traduis en italien'}
+          {queue.length} restante{queue.length > 1 ? 's' : ''} · {header}
         </Text>
 
-        {phase === 'intro' ? (
+        {phase === 'intro' && (
           <>
             <Text style={[s.target, { color: t.text }]}>{item.sentence.text}</Text>
             <Text style={[s.muted, { color: t.muted }]}>{item.sentence.fr}</Text>
-            <View style={{ height: 24 }} />
+            <SpeakButtons text={item.sentence.text} locale={ctx.ttsLocale} />
+            <View style={{ height: 8 }} />
             <Button label="Compris, m’interroger" onPress={() => setPhase('ask')} />
           </>
-        ) : (
+        )}
+
+        {phase !== 'intro' && kind === 'shadowing' && (
           <>
-            <Text style={[s.target, { color: t.text }]}>{ex.prompt}</Text>
+            <Text style={[s.target, { color: t.text }]}>{item.sentence.text}</Text>
+            <Text style={[s.muted, { color: t.muted }]}>{item.sentence.fr}</Text>
+            <SpeakButtons text={item.sentence.text} locale={ctx.ttsLocale} />
+            <Text style={[s.muted, { color: t.muted, marginTop: 8 }]}>
+              Répète la phrase à voix haute, puis évalue-toi honnêtement.
+            </Text>
+            {SHADOWING_CHOICES.map((c) => (
+              <Button
+                key={c.rating}
+                label={c.label}
+                onPress={() => rateShadowing(c.rating)}
+                secondary={c.rating !== 'good'}
+              />
+            ))}
+          </>
+        )}
+
+        {phase !== 'intro' && kind !== 'shadowing' && (
+          <>
+            {kind === 'translate' && (
+              <Text style={[s.target, { color: t.text }]}>{item.sentence.fr}</Text>
+            )}
+            {kind === 'cloze' && cloze && (
+              <>
+                <Text style={[s.target, { color: t.text }]}>
+                  {cloze.parts.map((p) => (p.blank ? '_____' : p.text)).join(' ')}
+                </Text>
+                <Text style={[s.muted, { color: t.muted }]}>{cloze.hint}</Text>
+              </>
+            )}
+            {kind === 'dictation' && (
+              <SpeakButtons text={item.sentence.text} locale={ctx.ttsLocale} />
+            )}
             <TextInput
               value={input}
               onChangeText={setInput}
               editable={phase === 'ask'}
-              autoFocus
+              autoFocus={kind !== 'dictation'}
               autoCapitalize="none"
               autoCorrect={false}
               spellCheck={false}
-              placeholder="Ta réponse"
+              placeholder={kind === 'cloze' ? 'Le mot manquant' : 'Ta réponse'}
               placeholderTextColor={t.muted}
-              onSubmitEditing={phase === 'ask' ? submit : undefined}
+              onSubmitEditing={phase === 'ask' ? submitText : undefined}
               style={[s.input, { color: t.text, borderColor: t.border, backgroundColor: t.card }]}
             />
             {phase === 'ask' ? (
-              <Button label="Valider" onPress={submit} disabled={input.trim() === ''} />
+              <Button label="Valider" onPress={submitText} disabled={input.trim() === ''} />
             ) : (
               result && (
                 <>
-                  <Feedback grade={result} answer={ex.answer} t={t} />
-                  <View style={{ height: 16 }} />
-                  <Button label="Suivant" onPress={() => next(result.result === 'wrong')} />
+                  <Feedback grade={result.grade} answer={result.answer} />
+                  <SpeakButtons text={item.sentence.text} locale={ctx.ttsLocale} />
+                  <View style={{ height: 8 }} />
+                  <Button
+                    label="Suivant"
+                    onPress={() => advance(result.grade.result === 'wrong')}
+                  />
                 </>
               )
             )}
@@ -170,55 +294,11 @@ export default function Review() {
   );
 }
 
-function Feedback({ grade, answer, t }: { grade: Grade; answer: string; t: Theme }) {
-  const head =
-    grade.result === 'correct'
-      ? { txt: 'Correct', c: t.ok }
-      : grade.result === 'accent'
-        ? { txt: 'Correct, attention à l’accent', c: t.warn }
-        : { txt: 'Pas tout à fait', c: t.bad };
-  return (
-    <View style={{ marginVertical: 16 }}>
-      <Text style={[s.head, { color: head.c }]}>{head.txt}</Text>
-      <Text style={s.diff}>
-        {grade.diff.map((d, i) => (
-          <Text key={i} style={diffStyle(d, t)}>
-            {label(d)}{' '}
-          </Text>
-        ))}
-      </Text>
-      {grade.result === 'wrong' && (
-        <Text style={[s.muted, { color: t.muted }]}>Réponse : {answer}</Text>
-      )}
-    </View>
-  );
-}
-
-const label = (d: DiffOp) =>
-  d.type === 'ok'
-    ? d.word
-    : d.type === 'accent'
-      ? d.expected
-      : d.type === 'missing'
-        ? d.expected
-        : d.actual;
-const diffStyle = (d: DiffOp, t: Theme) => ({
-  fontSize: 22,
-  color: d.type === 'ok' ? t.text : d.type === 'accent' ? t.warn : t.bad,
-  textDecorationLine:
-    d.type === 'extra'
-      ? ('line-through' as const)
-      : d.type === 'missing'
-        ? ('underline' as const)
-        : ('none' as const),
-});
-
 const s = StyleSheet.create({
   wrap: { flexGrow: 1, padding: 24, justifyContent: 'center', gap: 12 },
   title: { fontSize: 26, fontWeight: '700', textAlign: 'center' },
   target: { fontSize: 28, fontWeight: '600' },
+  line: { fontSize: 22, fontWeight: '500' },
   muted: { fontSize: 16 },
   input: { borderWidth: 1, borderRadius: 12, padding: 14, fontSize: 20 },
-  head: { fontSize: 18, fontWeight: '700', marginBottom: 6 },
-  diff: { lineHeight: 32 },
 });
