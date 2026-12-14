@@ -52,6 +52,30 @@ Un pack est un fichier JSON : le moteur ne contient rien de spécifique à une l
   "listening": [
     { "id": "…", "title": "…", "lines": [{ "text": "…", "fr": "…" }], "reviewed": false },
   ],
+  "chapters": [
+    {
+      "id": "base",
+      "title": "…",
+      "summary": "…",
+      "level": "A1",
+      "goals": ["voyage"],
+      "wordIds": ["w1", "w2"],
+      "steps": [
+        { "type": "lesson | grammar | dialogue", "ref": "id d'une leçon / note / dialogue" },
+      ],
+    },
+  ],
+  "placement": [
+    {
+      "id": "q1",
+      "type": "vocab | grammar | reading | listening",
+      "level": "A1 | A2 | B1 | B2",
+      "prompt": "Que signifie ce mot ?",
+      "text": "casa",
+      "choices": ["maison", "voiture"],
+      "answer": 0,
+    },
+  ],
   "modules": {},
 }
 ```
@@ -62,3 +86,10 @@ un badge « à relire ». Un faux ami s'affiche après un exercice quand la phra
 
 Mise à jour : réinstaller un pack de même `lang` remplace le contenu mais conserve la progression (les cartes sont rattachées aux ids de phrases : ne pas réutiliser un id pour une autre phrase).
 `modules` est réservé (ex. alphabet pour des écritures non latines) et ignoré par le moteur v1.
+
+## Chapitres et quiz
+
+- `chapters` : ordre = ordre du parcours ; chaque mot du pack appartient à **exactement un** chapitre (le validateur le vérifie) ; `steps[].ref` doit exister dans `lessons`, `grammarNotes` ou `listening`. Un chapitre est validé à 80 % de mots acquis.
+- Les chapitres sont découpés par le générateur en blocs contigus de rang de fréquence, proportionnels au `weight` de `langs/<code>/chapters.json`.
+- `placement` : banque du quiz de niveau (4 paliers × 4 types ; `grammar` : le trou s'écrit `___` ; `listening` : `text` est lu par la synthèse vocale et n'est pas affiché). `choices` sont en français pour vocab/lecture/écoute, en langue cible pour la grammaire.
+- Sans `chapters`, l'appli fonctionne comme avant (session sur tout le pack, sans carte du parcours).

@@ -3,15 +3,16 @@
 Application Android d'apprentissage de langues : gratuite, sans pub, hors ligne, sans compte.
 Répétition espacée (FSRS), rappel actif, phrases en contexte. Première langue : l'italien (pour francophones).
 
-> État : tous les jalons de la v1 sont en place. Pack italien v0.2 : 316 mots, 650 phrases (Tatoeba), 1 leçon de prononciation, 8 notes de grammaire, 11 faux amis, 8 dialogues d'écoute.
+> État : v2 — parcours en chapitres, quiz de niveau, deux langues (italien, anglais pour francophones).
+> Chaque pack : ~320 mots, 650 phrases (Tatoeba), 9 chapitres, 1 leçon de prononciation, 10 notes de grammaire, 12 faux amis, 8 dialogues, 40 questions de quiz.
 > Le contenu rédigé n'a pas été relu par un humain : voir `docs/RELECTURE.md`.
 
 ## Ce que fait l'appli
 
-Onboarding (langue, objectif, niveau + mini test de placement, temps quotidien) → bouton unique « Commencer la session » :
-révisions dues, nouvelles phrases (i+1, mots par ordre de fréquence), puis courte écoute. Exercices : découverte, traduction
-fr→langue au clavier, dictée, texte à trous, shadowing. Correction tolérante (casse, ponctuation, accents signalés sans pénalité),
-une seule mesure de progrès : « mots retenus ». Export/import de la progression, rappel quotidien (Android), thème clair/sombre.
+- **Onboarding** : langue, objectif (voyage, conversation, lecture/films, travail), niveau, temps quotidien. Le niveau se règle de trois façons : débutant complet, **quiz de niveau** (12 ou 20 épreuves : vocabulaire, grammaire, lecture, écoute ; adaptatif ; résultat A1 à B2) ou choix manuel.
+- **Parcours en 9 chapitres** (sons et premiers mots → vocabulaire de base → grammaire de base → premières phrases → vie quotidienne → conversation → voyage → passé → lecture). Chaque chapitre = un bloc de mots par ordre de fréquence + leçons, notes de grammaire et dialogues. Un chapitre est validé quand 80 % de ses mots sont acquis (au moins une phrase réussie) et ouvre le suivant ; on peut « ouvrir quand même » un chapitre verrouillé. Le niveau du quiz fait démarrer plus loin (les mots des chapitres sautés sont marqués connus).
+- **Session du jour** : révisions dues, puis nouvelles phrases du chapitre en cours (i+1), puis courte écoute. « Étudier ce chapitre » lance une session sur un chapitre précis. Exercices : découverte, traduction tapée, dictée, texte à trous, shadowing. Correction tolérante (casse, ponctuation, accents signalés sans pénalité).
+- Une seule mesure de progrès globale : « mots retenus » ; progression par chapitre. Export/import de la progression, rappel quotidien (Android), thème clair/sombre.
 
 ## Version web (développement rapide)
 
@@ -88,13 +89,16 @@ L'APK ne cible que les téléphones 64 bits ARM (tous les modèles récents) pou
 2. L'ajouter à la liste de `packs/index.ts`.
 3. L'onboarding la propose ; la progression est stockée séparément par langue.
 
-Le pack italien est généré par `tools/pack-it/` (Python, hors appli) à partir de Tatoeba et d'une liste de fréquence ;
-voir `tools/pack-it/REPORT.md` et `tools/pack-it/CREDITS.md`. Pour le régénérer :
+Les packs it et en sont générés par `tools/pack-it/` (Python, hors appli) à partir de Tatoeba et d'une liste de fréquence ;
+la configuration de chaque langue est dans `tools/pack-it/langs/<code>/` (gloses, thèmes, chapitres, contenu, quiz, rapport, crédits). Pour régénérer :
 
 ```bash
 cd tools/pack-it && python3 -m venv .venv && .venv/bin/pip install simplemma
-# placer dans data/ : ita_sentences_detailed.tsv.bz2, fra_sentences.tsv.bz2, ita-fra_links.tsv.bz2 (downloads.tatoeba.org) et it_50k.txt (hermitdave/FrequencyWords)
-.venv/bin/python -I build_pack.py --words 330 --sentences 650
+# placer dans data/ : <iso>_sentences_detailed.tsv.bz2 (ita, eng), fra_sentences.tsv.bz2, <iso>-fra_links.tsv.bz2 (downloads.tatoeba.org/exports/per_language/…)
+# et it_50k.txt / en_50k.txt (hermitdave/FrequencyWords, content/2018)
+.venv/bin/python -I make_placement.py            # banques de quiz
+.venv/bin/python -I build_pack.py --lang it --words 330 --sentences 650
+.venv/bin/python -I build_pack.py --lang en --words 330 --sentences 650
 ```
 
 ## Qualité et accessibilité
