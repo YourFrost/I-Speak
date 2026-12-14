@@ -55,8 +55,25 @@ def run_selection(data: Path, spec: LangSpec, n_words: int, n_sentences: int) ->
     cands = build_candidates(data, spec)
     return select(cands, ranks, n_words, n_sentences), ranks
 
+def make_chapters(words: list[dict], defs: list | None) -> list[dict]:
+    """Répartit les mots (triés par rang) en blocs contigus proportionnels au poids de chaque chapitre."""
+    if not defs:
+        return []
+    ordered = sorted(words, key=lambda w: w["rank"])
+    total_w = sum(d["weight"] for d in defs)
+    out, start, acc = [], 0, 0.0
+    for i, d in enumerate(defs):
+        acc += d["weight"]
+        end = len(ordered) if i == len(defs) - 1 else round(len(ordered) * acc / total_w)
+        block = ordered[start:end]
+        start = end
+        level = max((w["level"] for w in block), default="A1")
+        out.append({"id": d["id"], "title": d["title"], "summary": d["summary"], "level": level,
+                    "goals": d.get("goals", []), "wordIds": [w["id"] for w in block], "steps": d["steps"]})
+    return out
+
 def assemble(spec: LangSpec, sel: Selection, ranks: dict[str, int], glosses: dict[str, str], theme_map: dict, themes: list,
-             pack_version: str, attributions: list) -> dict:
+             pack_version: str, attributions: list, chapter_defs: list | None = None) -> dict:
     missing = [w for w in sel.vocab if w not in glosses]
     if missing:
         raise SystemExit(f"Gloses manquantes ({len(missing)}) : {', '.join(missing)}")
@@ -75,6 +92,7 @@ def assemble(spec: LangSpec, sel: Selection, ranks: dict[str, int], glosses: dic
         sentences.append({"id": f"s{n}", "text": c.text, "fr": c.fr, "wordIds": [w["id"] for w in ws],
                           "level": lv, "themes": th, "sourceId": f"tatoeba:{c.id}"})
     return {
+        "chapters": make_chapters(words, chapter_defs),
         "formatVersion": 1, "packVersion": pack_version,
         "meta": {"lang": spec.code, "name": spec.name, "nativeName": spec.native_name, "ttsLocale": spec.tts_locale,
                  "script": "latin", "sourceLang": "fr", "attributions": attributions},

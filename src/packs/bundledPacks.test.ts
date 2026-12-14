@@ -25,3 +25,27 @@ describe.each([
     expect(pack.meta.attributions?.some((a) => a.source.includes('Tatoeba'))).toBe(true);
   });
 });
+
+describe.each([
+  ['it', require('../../packs/it.pack.json')],
+  ['en', require('../../packs/en.pack.json')],
+])('chapitres du pack %s', (_lang, raw) => {
+  const pack = validatePack(raw);
+  const chapters = pack.chapters ?? [];
+  it('découpe le parcours en 9 chapitres sans trou', () => {
+    expect(chapters).toHaveLength(9);
+    expect(chapters.reduce((n, c) => n + c.wordIds.length, 0)).toBe(pack.words.length);
+  });
+  it('chaque chapitre est apprenable avec les mots des chapitres déjà ouverts', () => {
+    const allowed = new Set<string>();
+    for (const c of chapters) {
+      c.wordIds.forEach((w) => allowed.add(w));
+      const usable = new Set<string>();
+      for (const s of pack.sentences) {
+        if (s.wordIds.every((w) => allowed.has(w))) s.wordIds.forEach((w) => usable.add(w));
+      }
+      const covered = c.wordIds.filter((w) => usable.has(w)).length / c.wordIds.length;
+      expect(covered).toBeGreaterThanOrEqual(0.8);
+    }
+  });
+});

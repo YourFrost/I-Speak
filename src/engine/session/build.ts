@@ -53,6 +53,8 @@ export async function buildSession(
     minutes?: number;
     oralShare?: number;
     preferredThemes?: string[];
+    /** Chapitres ouverts : restreint les nouvelles phrases (les révisions dues restent toutes proposées). */
+    scope?: { allowed: Set<string>; focus?: Set<string> };
     rand?: () => number;
   } = {},
 ): Promise<SessionItem[]> {
@@ -60,7 +62,11 @@ export async function buildSession(
   const oralShare = opts.oralShare ?? 0.4;
   const due = await listDue(db, lang, now);
   const plan = planSession(due.length, minutes);
-  const newIds = await pickNewFromDb(db, lang, plan.news, opts.preferredThemes);
+  let newIds = await pickNewFromDb(db, lang, plan.news, opts.preferredThemes, opts.scope);
+  // Ne jamais laisser l'apprenant bloqué : si la portée est épuisée, on élargit à tout le pack.
+  if (newIds.length === 0 && opts.scope) {
+    newIds = await pickNewFromDb(db, lang, plan.news, opts.preferredThemes);
+  }
   const items: SessionItem[] = [];
   for (const d of due.slice(0, plan.reviews)) {
     const it = await loadItem(db, lang, d.sentence_id, false, oralShare, opts.rand);

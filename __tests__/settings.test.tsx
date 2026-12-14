@@ -75,7 +75,7 @@ describe('réglages', () => {
     await fireEvent.press(view.getByText('Exporter ma progression'));
     await view.findByText(/Sauvegarde créée/);
     const exported = (shareBackupFile as jest.Mock).mock.calls[0][0] as string;
-    expect(JSON.parse(exported)).toMatchObject({ app: 'i-speak', format: 1 });
+    expect(JSON.parse(exported)).toMatchObject({ app: 'i-speak', format: 2 });
 
     // Import d'un fichier invalide : message clair, rien de modifié.
     (pickBackupFile as jest.Mock).mockResolvedValueOnce('ceci n’est pas du json');

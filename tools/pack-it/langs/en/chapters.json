@@ -1,0 +1,188 @@
+[
+ {
+  "id": "sons",
+  "title": "Sounds and first words",
+  "summary": "Prononciation des pièges anglais et mots indispensables pour se présenter.",
+  "weight": 1.0,
+  "goals": [
+   "voyage",
+   "conversation",
+   "lecture",
+   "travail"
+  ],
+  "steps": [
+   {
+    "type": "lesson",
+    "ref": "prononciation"
+   },
+   {
+    "type": "dialogue",
+    "ref": "introductions"
+   }
+  ]
+ },
+ {
+  "id": "base",
+  "title": "Vocabulaire de base",
+  "summary": "Les mots les plus fréquents de la langue, appris dans de vraies phrases.",
+  "weight": 1.4,
+  "goals": [
+   "voyage",
+   "conversation",
+   "lecture",
+   "travail"
+  ],
+  "steps": [
+   {
+    "type": "grammar",
+    "ref": "articles"
+   },
+   {
+    "type": "grammar",
+    "ref": "pluriel-possessifs"
+   }
+  ]
+ },
+ {
+  "id": "grammaire",
+  "title": "Grammaire de base",
+  "summary": "To be, to have, le sujet obligatoire et l’ordre des mots.",
+  "weight": 1.2,
+  "goals": [
+   "lecture",
+   "travail"
+  ],
+  "steps": [
+   {
+    "type": "grammar",
+    "ref": "be-have"
+   },
+   {
+    "type": "grammar",
+    "ref": "pronoms-sujet"
+   },
+   {
+    "type": "grammar",
+    "ref": "ordre-mots"
+   }
+  ]
+ },
+ {
+  "id": "phrases",
+  "title": "Premières phrases et structures",
+  "summary": "Construire ses premières phrases : vouloir, demander, le présent et do.",
+  "weight": 1.2,
+  "goals": [
+   "voyage",
+   "conversation"
+  ],
+  "steps": [
+   {
+    "type": "grammar",
+    "ref": "present-simple"
+   },
+   {
+    "type": "grammar",
+    "ref": "structures"
+   },
+   {
+    "type": "dialogue",
+    "ref": "cafe"
+   }
+  ]
+ },
+ {
+  "id": "quotidien",
+  "title": "Vie quotidienne",
+  "summary": "Maison, famille, temps, courses : le vocabulaire des jours ordinaires.",
+  "weight": 1.0,
+  "goals": [
+   "conversation",
+   "voyage"
+  ],
+  "steps": [
+   {
+    "type": "grammar",
+    "ref": "present-continu"
+   },
+   {
+    "type": "dialogue",
+    "ref": "shop"
+   }
+  ]
+ },
+ {
+  "id": "conversation",
+  "title": "Conversation",
+  "summary": "Politesse et échanges au téléphone et au restaurant.",
+  "weight": 1.0,
+  "goals": [
+   "conversation",
+   "travail"
+  ],
+  "steps": [
+   {
+    "type": "grammar",
+    "ref": "politesse"
+   },
+   {
+    "type": "dialogue",
+    "ref": "phone"
+   },
+   {
+    "type": "dialogue",
+    "ref": "restaurant"
+   }
+  ]
+ },
+ {
+  "id": "voyage",
+  "title": "Se déplacer et voyager",
+  "summary": "Demander son chemin, prendre le train, réserver une chambre.",
+  "weight": 1.0,
+  "goals": [
+   "voyage"
+  ],
+  "steps": [
+   {
+    "type": "dialogue",
+    "ref": "directions"
+   },
+   {
+    "type": "dialogue",
+    "ref": "station"
+   },
+   {
+    "type": "dialogue",
+    "ref": "hotel"
+   }
+  ]
+ },
+ {
+  "id": "passe",
+  "title": "Raconter au passé",
+  "summary": "Parler de ce qui s’est passé : le prétérit, réguliers et irréguliers.",
+  "weight": 1.0,
+  "goals": [
+   "conversation",
+   "lecture"
+  ],
+  "steps": [
+   {
+    "type": "grammar",
+    "ref": "passe"
+   }
+  ]
+ },
+ {
+  "id": "lecture",
+  "title": "Lecture et compréhension",
+  "summary": "Phrases plus longues et mots moins fréquents pour lire et suivre un film.",
+  "weight": 1.2,
+  "goals": [
+   "lecture",
+   "travail"
+  ],
+  "steps": []
+ }
+]

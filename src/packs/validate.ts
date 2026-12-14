@@ -105,5 +105,71 @@ export function validatePack(input: unknown): Pack {
       throw new PackError(`Dialogue ${it.id} : lines invalide.`);
     }
   });
+  validateChapters(p, wordIds);
+  validatePlacement(p);
   return input as unknown as Pack;
+}
+
+function validateChapters(p: Record<string, unknown>, wordIds: Set<string>): void {
+  if (p.chapters === undefined) return;
+  if (!Array.isArray(p.chapters) || p.chapters.length === 0)
+    throw new PackError('chapters invalide.');
+  const refs: Record<string, Set<string>> = {
+    lesson: new Set(),
+    grammar: new Set(),
+    dialogue: new Set(),
+  };
+  for (const l of (p.lessons ?? []) as { id: string }[]) refs.lesson.add(l.id);
+  for (const l of (p.grammarNotes ?? []) as { id: string }[]) refs.grammar.add(l.id);
+  for (const l of (p.listening ?? []) as { id: string }[]) refs.dialogue.add(l.id);
+  const seenWords = new Set<string>();
+  const ids = new Set<string>();
+  for (const c of p.chapters as Record<string, unknown>[]) {
+    if (!isObj(c) || !isStr(c.id) || !isStr(c.title) || !isStr(c.summary) || !isStr(c.level)) {
+      throw new PackError(`Chapitre invalide : ${JSON.stringify(c)}`);
+    }
+    if (ids.has(c.id)) throw new PackError(`Id de chapitre dupliqué : ${c.id}`);
+    ids.add(c.id);
+    if (!Array.isArray(c.wordIds) || !Array.isArray(c.steps)) {
+      throw new PackError(`Chapitre ${c.id} : wordIds/steps invalides.`);
+    }
+    for (const w of c.wordIds as string[]) {
+      if (!wordIds.has(w)) throw new PackError(`Chapitre ${c.id} : mot inconnu « ${w} ».`);
+      if (seenWords.has(w)) throw new PackError(`Le mot ${w} est dans deux chapitres.`);
+      seenWords.add(w);
+    }
+    for (const st of c.steps as Record<string, unknown>[]) {
+      const set = isObj(st) && isStr(st.type) ? refs[st.type] : undefined;
+      if (!set || !isStr(st.ref) || !set.has(st.ref)) {
+        throw new PackError(`Chapitre ${c.id} : étape invalide ${JSON.stringify(st)}.`);
+      }
+    }
+  }
+  if (seenWords.size !== wordIds.size) {
+    throw new PackError('Chaque mot du pack doit appartenir à un chapitre.');
+  }
+}
+
+function validatePlacement(p: Record<string, unknown>): void {
+  if (p.placement === undefined) return;
+  if (!Array.isArray(p.placement)) throw new PackError('placement doit être un tableau.');
+  const ids = new Set<string>();
+  for (const it of p.placement as Record<string, unknown>[]) {
+    const ok =
+      isObj(it) &&
+      isStr(it.id) &&
+      ['vocab', 'grammar', 'reading', 'listening'].includes(it.type as string) &&
+      ['A1', 'A2', 'B1', 'B2'].includes(it.level as string) &&
+      isStr(it.prompt) &&
+      isStr(it.text) &&
+      Array.isArray(it.choices) &&
+      it.choices.length >= 2 &&
+      it.choices.every((c) => isStr(c)) &&
+      Number.isInteger(it.answer) &&
+      (it.answer as number) >= 0 &&
+      (it.answer as number) < (it.choices as unknown[]).length;
+    if (!ok) throw new PackError(`Question de placement invalide : ${JSON.stringify(it)}`);
+    if (ids.has(it.id as string)) throw new PackError(`Question dupliquée : ${it.id}`);
+    ids.add(it.id as string);
+  }
 }

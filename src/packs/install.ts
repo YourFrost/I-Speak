@@ -43,6 +43,8 @@ export async function installPack(db: Db, pack: Pack, now = Date.now()): Promise
       ['grammar', pack.grammarNotes],
       ['falsefriend', pack.falseFriends],
       ['dialogue', pack.listening],
+      ['chapter', pack.chapters],
+      ['placement', pack.placement],
     ];
     for (const [kind, items] of groups) {
       for (const [i, it] of (items ?? []).entries()) {

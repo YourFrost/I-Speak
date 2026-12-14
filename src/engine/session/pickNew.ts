@@ -19,6 +19,7 @@ export function pickNew(
   knownWordIds: Set<string>,
   limit: number,
   preferredThemes: string[] = [],
+  focus?: Set<string>,
 ): string[] {
   const known = new Set(knownWordIds);
   const left = [...candidates];
@@ -32,6 +33,8 @@ export function pickNew(
       unknown: unknownRanks.length,
       // Priorité : phrases qui introduisent un mot (avant celles 100 % connues), thème, fréquence, brièveté.
       key: [
+        // Avec un chapitre ciblé : d'abord les phrases qui introduisent un mot de ce chapitre.
+        focus && !c.wordIds.some((w) => focus.has(w) && !known.has(w)) ? 1 : 0,
         unknownRanks.length === 0 ? 1 : 0,
         themeBonus,
         Math.max(0, ...unknownRanks),
@@ -68,6 +71,7 @@ export async function pickNewFromDb(
   lang: string,
   limit: number,
   preferredThemes: string[] = [],
+  scope?: { allowed: Set<string>; focus?: Set<string> },
 ): Promise<string[]> {
   const rows = await db.all<{ sentence_id: string; word_id: string; rank: number; themes: string }>(
     `SELECT sw.sentence_id, sw.word_id, w.rank, s.themes
@@ -98,10 +102,14 @@ export async function pickNewFromDb(
      UNION SELECT word_id FROM word_status WHERE lang=? AND status IN ('retained','known_placement')`,
     [lang, lang],
   );
+  const candidates = [...by.values()].filter(
+    (c) => !scope || c.wordIds.every((w) => scope.allowed.has(w)),
+  );
   return pickNew(
-    [...by.values()],
+    candidates,
     new Set(knownRows.map((r) => r.word_id)),
     limit,
     preferredThemes,
+    scope?.focus,
   );
 }

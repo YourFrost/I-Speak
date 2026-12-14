@@ -2,6 +2,7 @@ import type { Db } from './db';
 
 export type Goal = 'voyage' | 'conversation' | 'lecture' | 'travail';
 export type Level = 'debutant' | 'notions' | 'intermediaire';
+export type Cefr = 'A1' | 'A2' | 'B1' | 'B2';
 
 export interface Profile {
   lang: string;
@@ -10,6 +11,10 @@ export interface Profile {
   dailyMinutes: number;
   placementDone: boolean;
   createdAt: number;
+  /** Tranche de niveau estimée par le quiz (ou choisie). */
+  cefr?: Cefr | null;
+  /** Chapitre à partir duquel le parcours commence (les précédents sont considérés comme acquis). */
+  startChapter?: string | null;
 }
 
 interface Row {
@@ -19,6 +24,8 @@ interface Row {
   daily_minutes: number;
   placement_done: number;
   created_at: number;
+  cefr: string | null;
+  start_chapter: string | null;
 }
 
 const toProfile = (r: Row): Profile => ({
@@ -28,6 +35,8 @@ const toProfile = (r: Row): Profile => ({
   dailyMinutes: r.daily_minutes,
   placementDone: r.placement_done === 1,
   createdAt: r.created_at,
+  cefr: (r.cefr as Cefr | null) ?? null,
+  startChapter: r.start_chapter ?? null,
 });
 
 export async function getProfile(db: Db, lang: string): Promise<Profile | null> {
@@ -41,10 +50,21 @@ export async function listProfiles(db: Db): Promise<Profile[]> {
 
 export async function saveProfile(db: Db, p: Profile): Promise<void> {
   await db.run(
-    `INSERT INTO profiles (lang,goal,level,daily_minutes,placement_done,created_at) VALUES (?,?,?,?,?,?)
+    `INSERT INTO profiles (lang,goal,level,daily_minutes,placement_done,created_at,cefr,start_chapter)
+     VALUES (?,?,?,?,?,?,?,?)
      ON CONFLICT(lang) DO UPDATE SET goal=excluded.goal, level=excluded.level,
-       daily_minutes=excluded.daily_minutes, placement_done=excluded.placement_done`,
-    [p.lang, p.goal, p.level, p.dailyMinutes, p.placementDone ? 1 : 0, p.createdAt],
+       daily_minutes=excluded.daily_minutes, placement_done=excluded.placement_done,
+       cefr=excluded.cefr, start_chapter=excluded.start_chapter`,
+    [
+      p.lang,
+      p.goal,
+      p.level,
+      p.dailyMinutes,
+      p.placementDone ? 1 : 0,
+      p.createdAt,
+      p.cefr ?? null,
+      p.startChapter ?? null,
+    ],
   );
 }
 

@@ -66,6 +66,37 @@ export interface PackDialogue {
   reviewed?: boolean;
 }
 
+export interface PackChapterStep {
+  type: 'lesson' | 'grammar' | 'dialogue';
+  /** Id d'une leçon, d'une note de grammaire ou d'un dialogue du même pack. */
+  ref: string;
+}
+/** Un chapitre = un bloc de mots (par fréquence) + des leçons, notes et dialogues associés. */
+export interface PackChapter {
+  id: string;
+  title: string;
+  summary: string;
+  level: string;
+  /** Objectifs pour lesquels ce chapitre est particulièrement conseillé. */
+  goals?: string[];
+  wordIds: string[];
+  steps: PackChapterStep[];
+}
+
+export interface PackPlacementItem {
+  id: string;
+  type: 'vocab' | 'grammar' | 'reading' | 'listening';
+  level: 'A1' | 'A2' | 'B1' | 'B2';
+  /** Énoncé en français ou consigne. */
+  prompt: string;
+  /** Texte en langue cible (mot, phrase à trous « ___ », phrase lue ou écoutée). */
+  text: string;
+  choices: string[];
+  /** Index de la bonne réponse dans `choices`. */
+  answer: number;
+  reviewed?: boolean;
+}
+
 export interface Pack {
   formatVersion: number;
   packVersion: string;
@@ -77,6 +108,8 @@ export interface Pack {
   falseFriends?: PackFalseFriend[];
   lessons?: PackLesson[];
   listening?: PackDialogue[];
+  chapters?: PackChapter[];
+  placement?: PackPlacementItem[];
   /** Modules optionnels (ex. alphabet) : ignorés par le moteur v1 mais conservés. */
   modules?: Record<string, unknown>;
 }

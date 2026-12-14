@@ -1,7 +1,14 @@
 import type { Db } from './db';
-import type { PackDialogue, PackFalseFriend, PackGrammarNote, PackLesson } from '@/packs/schema';
+import type {
+  PackChapter,
+  PackDialogue,
+  PackFalseFriend,
+  PackGrammarNote,
+  PackLesson,
+  PackPlacementItem,
+} from '@/packs/schema';
 
-type Kind = 'lesson' | 'grammar' | 'falsefriend' | 'dialogue';
+type Kind = 'lesson' | 'grammar' | 'falsefriend' | 'dialogue' | 'chapter' | 'placement';
 
 async function list<T>(db: Db, lang: string, kind: Kind): Promise<T[]> {
   const rows = await db.all<{ data: string }>(
@@ -15,6 +22,9 @@ export const listLessons = (db: Db, lang: string) => list<PackLesson>(db, lang, 
 export const listGrammar = (db: Db, lang: string) => list<PackGrammarNote>(db, lang, 'grammar');
 export const listFalseFriends = (db: Db, lang: string) =>
   list<PackFalseFriend>(db, lang, 'falsefriend');
+export const listChapters = (db: Db, lang: string) => list<PackChapter>(db, lang, 'chapter');
+export const listPlacement = (db: Db, lang: string) =>
+  list<PackPlacementItem>(db, lang, 'placement');
 export const listDialogues = (db: Db, lang: string) => list<PackDialogue>(db, lang, 'dialogue');
 
 const words = (text: string) => text.toLowerCase().match(/[\p{L}']+/gu) ?? [];

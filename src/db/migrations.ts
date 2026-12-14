@@ -83,6 +83,15 @@ export const MIGRATIONS: string[] = [
     PRIMARY KEY (lang, kind, id)
   );
   `,
+  // 4 : parcours en chapitres (niveau estimé, chapitre de départ, étapes lues / chapitres ouverts)
+  `
+  ALTER TABLE profiles ADD COLUMN cefr TEXT;
+  ALTER TABLE profiles ADD COLUMN start_chapter TEXT;
+  CREATE TABLE step_progress (
+    lang TEXT NOT NULL, chapter_id TEXT NOT NULL, step_ref TEXT NOT NULL, done_at INTEGER NOT NULL,
+    PRIMARY KEY (lang, chapter_id, step_ref)
+  );
+  `,
 ];
 
 export async function migrate(db: Db): Promise<void> {

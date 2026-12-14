@@ -1,7 +1,7 @@
 import type { Db, SqlValue } from '@/db/db';
 import { createScheduler } from '@/engine/scheduler/scheduler';
 
-export const BACKUP_FORMAT = 1;
+export const BACKUP_FORMAT = 2;
 
 type Row = Record<string, SqlValue>;
 
@@ -15,6 +15,8 @@ export interface Backup {
   wordStatus: Row[];
   reviewLogs: Row[];
   dailyStats: Row[];
+  /** Ajouté au format 2 : étapes lues et chapitres ouverts. */
+  stepProgress?: Row[];
 }
 
 export class BackupError extends Error {}
@@ -43,6 +45,7 @@ export async function exportBackup(db: Db, now = Date.now()): Promise<Backup> {
     wordStatus: await all(TABLES.wordStatus),
     reviewLogs: await all(TABLES.reviewLogs),
     dailyStats: await all(TABLES.dailyStats),
+    stepProgress: await all('step_progress'),
   };
 }
 
@@ -69,6 +72,9 @@ export function validateBackup(input: unknown): Backup {
       if (typeof r !== 'object' || r === null || Array.isArray(r))
         throw new BackupError(`Sauvegarde corrompue (${k}).`);
     }
+  }
+  if (b.stepProgress !== undefined && !Array.isArray(b.stepProgress)) {
+    throw new BackupError('Sauvegarde corrompue (stepProgress).');
   }
   return input as Backup;
 }
@@ -98,7 +104,7 @@ export async function resetLanguageProgress(db: Db, lang: string, now = Date.now
       lang,
     ],
   );
-  for (const t of ['review_logs', 'daily_stats', 'word_status', 'profiles']) {
+  for (const t of ['review_logs', 'daily_stats', 'word_status', 'profiles', 'step_progress']) {
     await db.run(`DELETE FROM ${t} WHERE lang=?`, [lang]);
   }
 }
@@ -134,7 +140,8 @@ export async function importBackup(
 
     for (const p of backup.profiles) {
       await db.run(
-        'INSERT OR IGNORE INTO profiles (lang,goal,level,daily_minutes,placement_done,created_at) VALUES (?,?,?,?,?,?)',
+        `INSERT OR IGNORE INTO profiles (lang,goal,level,daily_minutes,placement_done,created_at,cefr,start_chapter)
+         VALUES (?,?,?,?,?,?,?,?)`,
         [
           str(p.lang),
           str(p.goal),
@@ -142,7 +149,16 @@ export async function importBackup(
           num(p.daily_minutes),
           num(p.placement_done),
           num(p.created_at),
+          p.cefr === undefined || p.cefr === null ? null : str(p.cefr),
+          p.start_chapter === undefined || p.start_chapter === null ? null : str(p.start_chapter),
         ],
+      );
+    }
+
+    for (const sp of backup.stepProgress ?? []) {
+      await db.run(
+        'INSERT OR IGNORE INTO step_progress (lang,chapter_id,step_ref,done_at) VALUES (?,?,?,?)',
+        [str(sp.lang), str(sp.chapter_id), str(sp.step_ref), num(sp.done_at)],
       );
     }
 
