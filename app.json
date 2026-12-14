@@ -7,11 +7,21 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "plugins": ["expo-router", "expo-sqlite", "expo-notifications"],
-    "experiments": { "typedRoutes": false },
+    "experiments": {
+      "typedRoutes": false,
+      "baseUrl": "/I-Speak"
+    },
     "android": {
       "package": "fr.ispeak.app",
       "versionCode": 1,
       "permissions": ["POST_NOTIFICATIONS"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "I-Speak",
+      "shortName": "I-Speak",
+      "backgroundColor": "#faf8f5"
     }
   }
 }

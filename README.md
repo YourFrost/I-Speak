@@ -5,6 +5,21 @@ Répétition espacée (FSRS), rappel actif, phrases en contexte. Première langu
 
 > État : jalon 2 (session complète : révisions, nouveautés, 5 types d'exercices, audio, écoute finale, mots retenus), avec un petit pack de test de 24 mots / 26 phrases.
 
+## Version web (développement rapide)
+
+L'appli tourne aussi dans un navigateur (SQLite WebAssembly sauvegardé dans IndexedDB, voix du navigateur) :
+
+```bash
+npm install
+npm run web          # serveur de développement, ouvre http://localhost:8081
+npm run build:web    # export statique dans dist/ (servi sous /I-Speak)
+```
+
+Chaque push sur la branche par défaut publie la version web sur GitHub Pages : `https://yourfrost.github.io/I-Speak/`
+(réglage à faire une fois : _Settings → Pages → Source : GitHub Actions_).
+Limites du web : pas de notifications, voix selon le navigateur (Chrome/Edge conseillés), pas de clé de signature.
+Vérification automatisée en navigateur : `tools/web-check/` (Playwright).
+
 ## Développement
 
 ```bash
@@ -16,8 +31,8 @@ npm run lint
 
 ## Générer l'APK (GitHub Actions)
 
-Chaque push lance le workflow **Build APK** (`.github/workflows/build-apk.yml`) : tests, puis APK en artefact
-(onglet *Actions* → run → *Artifacts* → `i-speak-apk`). Sans clé de release, l'APK est signé avec la clé debug
+Le workflow **Build APK** se lance à la demande (_Actions → Build APK → Run workflow_) ou sur un tag `v*` (`.github/workflows/build-apk.yml`) : tests, puis APK en artefact
+(onglet _Actions_ → run → _Artifacts_ → `i-speak-apk`). Sans clé de release, l'APK est signé avec la clé debug
 (suffisant pour tester). Pour que les mises à jour s'installent par-dessus sans perdre les données, créer une clé **une fois** :
 
 ```bash

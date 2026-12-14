@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { isVoiceAvailable, openVoiceInstall } from '@/tts/tts';
+import { canInstallVoice, isVoiceAvailable, openVoiceInstall } from '@/tts/tts';
 import { Button } from './Button';
 import { useTheme } from './theme';
 
@@ -15,10 +15,11 @@ export function VoiceBanner({ locale, languageName }: { locale: string; language
   return (
     <View style={[s.box, { borderColor: t.warn, backgroundColor: t.card }]}>
       <Text style={{ color: t.text, fontSize: 16 }}>
-        Aucune voix {languageName} sur ce téléphone : l’audio ne marchera pas. Installe les données
-        vocales (une seule fois).
+        {canInstallVoice
+          ? `Aucune voix ${languageName} sur ce téléphone : l’audio ne marchera pas. Installe les données vocales (une seule fois).`
+          : `Aucune voix ${languageName} dans ce navigateur : l’audio ne marchera pas. Essaie Chrome ou Edge, ou installe une voix dans les réglages du système.`}
       </Text>
-      <Button label="Installer la voix" onPress={openVoiceInstall} secondary />
+      {canInstallVoice && <Button label="Installer la voix" onPress={openVoiceInstall} secondary />}
     </View>
   );
 }

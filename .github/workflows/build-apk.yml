@@ -1,8 +1,10 @@
 name: Build APK
 
+# L'APK n'est plus compilé à chaque push (la version web sert au développement) :
+# à la demande (Actions → Build APK → Run workflow) ou sur un tag « v* ».
 on:
   push:
-    branches: ['**']
+    tags: ['v*']
   workflow_dispatch:
 
 env:

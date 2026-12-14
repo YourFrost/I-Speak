@@ -1,5 +1,5 @@
 import * as Speech from 'expo-speech';
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { hasVoiceFor } from './voices';
 
 export const NORMAL_RATE = 0.9;
@@ -49,8 +49,12 @@ export async function isVoiceAvailable(locale: string): Promise<boolean> {
   }
 }
 
+/** Seul Android sait ouvrir l'installation des données vocales (le navigateur utilise les voix du système). */
+export const canInstallVoice = Platform.OS === 'android';
+
 /** Ouvre l'installation des données vocales d'Android, sinon les réglages. */
 export async function openVoiceInstall(): Promise<void> {
+  if (!canInstallVoice) return;
   try {
     await Linking.sendIntent('android.speech.tts.engine.INSTALL_TTS_DATA');
   } catch {

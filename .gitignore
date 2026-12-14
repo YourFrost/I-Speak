@@ -9,3 +9,4 @@ ios/
 npm-debug.*
 .DS_Store
 coverage/
+public/sql-wasm-browser.wasm

@@ -10,8 +10,10 @@ const release = `release {
         }
     }
     buildTypes {`;
-s = s.replace(/signingConfigs \{([\s\S]*?)\n    \}\n    buildTypes \{/, (m, body) =>
-  `signingConfigs {${body}\n        ${release}`);
+s = s.replace(
+  /signingConfigs \{([\s\S]*?)\n    \}\n    buildTypes \{/,
+  (m, body) => `signingConfigs {${body}\n        ${release}`,
+);
 s = s.replace(
   /(buildTypes \{[\s\S]*?\n        release \{[\s\S]*?)signingConfig signingConfigs\.debug/,
   '$1signingConfig signingConfigs.release',
