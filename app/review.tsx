@@ -10,14 +10,16 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { bootstrap, type AppContext } from '@/bootstrap';
+import { bootstrap, loadActive, type AppContext } from '@/bootstrap';
+import { getSetting, SETTING } from '@/db/profiles';
+import { oralShareFor, themesForGoal } from '@/engine/goals';
 import { buildCloze, gradeCloze } from '@/engine/exercises/cloze';
 import { buildDictation, gradeDictation } from '@/engine/exercises/dictation';
 import { SHADOWING_CHOICES } from '@/engine/exercises/shadowing';
 import { buildTranslate, gradeTranslate } from '@/engine/exercises/translate';
 import type { Grade } from '@/engine/grading/grade';
 import { now } from '@/engine/clock';
-import { createScheduler, type AppRating } from '@/engine/scheduler/scheduler';
+import { createScheduler, type AppRating, type Scheduler } from '@/engine/scheduler/scheduler';
 import { buildSession, type SessionItem } from '@/engine/session/build';
 import { buildListening, listRecentLearned, type ListeningItem } from '@/engine/session/listening';
 import { recordReview } from '@/engine/session/review';
@@ -26,8 +28,6 @@ import { Button } from '@/ui/Button';
 import { Feedback } from '@/ui/Feedback';
 import { SpeakButtons } from '@/ui/SpeakButtons';
 import { useTheme } from '@/ui/theme';
-
-const sched = createScheduler();
 
 type Phase = 'intro' | 'ask' | 'result';
 type Stage = 'items' | 'listening' | 'end';
@@ -47,11 +47,21 @@ export default function Session() {
   const [listening, setListening] = useState<ListeningItem | null>(null);
   const [showText, setShowText] = useState(false);
   const startedAt = useRef(0);
+  const sched = useRef<Scheduler | null>(null);
 
   useEffect(() => {
     (async () => {
-      const c = await bootstrap();
-      const items = await buildSession(c.db, c.lang, now());
+      const c = await loadActive(await bootstrap());
+      if (!c) return router.replace('/onboarding');
+      const retention = Number(await getSetting(c.db, SETTING.retention));
+      sched.current = createScheduler({
+        retention: retention >= 0.7 && retention <= 0.97 ? retention : 0.9,
+      });
+      const items = await buildSession(c.db, c.lang, now(), {
+        minutes: c.profile.dailyMinutes,
+        oralShare: oralShareFor(c.profile.goal),
+        preferredThemes: await themesForGoal(c.db, c.lang, c.profile.goal),
+      });
       setCtx(c);
       setQueue(items);
       setPhase(phaseFor(items[0]));
@@ -59,7 +69,7 @@ export default function Session() {
       startedAt.current = now();
     })();
     return () => stopSpeaking();
-  }, []);
+  }, [router]);
 
   const item = queue?.[0];
 
@@ -98,7 +108,7 @@ export default function Session() {
 
   const record = async (rating: AppRating) => {
     if (!item || item.recorded) return;
-    await recordReview(ctx.db, sched, {
+    await recordReview(ctx.db, sched.current ?? createScheduler(), {
       lang: ctx.lang,
       sentenceId: item.sentence.id,
       rating,

@@ -11,13 +11,32 @@ export async function installPack(db: Db, pack: Pack, now = Date.now()): Promise
   const sched = createScheduler();
   await db.transaction(async () => {
     await db.run(
-      `INSERT INTO packs (lang, pack_version, format_version, name, tts_locale, installed_at)
-       VALUES (?,?,?,?,?,?)
+      `INSERT INTO packs (lang, pack_version, format_version, name, native_name, tts_locale, installed_at, attributions)
+       VALUES (?,?,?,?,?,?,?,?)
        ON CONFLICT(lang) DO UPDATE SET pack_version=excluded.pack_version,
-         format_version=excluded.format_version, name=excluded.name,
-         tts_locale=excluded.tts_locale, installed_at=excluded.installed_at`,
-      [lang, pack.packVersion, pack.formatVersion, pack.meta.name, pack.meta.ttsLocale, now],
+         format_version=excluded.format_version, name=excluded.name, native_name=excluded.native_name,
+         tts_locale=excluded.tts_locale, installed_at=excluded.installed_at,
+         attributions=excluded.attributions`,
+      [
+        lang,
+        pack.packVersion,
+        pack.formatVersion,
+        pack.meta.name,
+        pack.meta.nativeName,
+        pack.meta.ttsLocale,
+        now,
+        JSON.stringify(pack.meta.attributions ?? []),
+      ],
     );
+    await db.run('DELETE FROM themes WHERE lang = ?', [lang]);
+    for (const th of pack.themes) {
+      await db.run('INSERT INTO themes (lang,id,label,goals) VALUES (?,?,?,?)', [
+        lang,
+        th.id,
+        th.label,
+        JSON.stringify(th.goals ?? []),
+      ]);
+    }
     await db.run('DELETE FROM words WHERE lang = ?', [lang]);
     await db.run('DELETE FROM sentence_words WHERE lang = ?', [lang]);
     for (const w of pack.words) {

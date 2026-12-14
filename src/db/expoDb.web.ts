@@ -71,7 +71,7 @@ export function getDb(): Promise<Db> {
     }
     const db = createSqlJsDb(raw, (bytes) => {
       pending = bytes;
-      timer ??= setTimeout(flush, 300);
+      timer ??= setTimeout(flush, 100);
     });
     await migrate(db);
     return db;

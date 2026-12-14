@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import { useColorScheme } from 'react-native';
 
 export interface Theme {
@@ -13,7 +14,7 @@ export interface Theme {
   border: string;
 }
 
-const light: Theme = {
+export const light: Theme = {
   bg: '#faf8f5',
   card: '#ffffff',
   text: '#1d1b19',
@@ -25,7 +26,7 @@ const light: Theme = {
   bad: '#b3261e',
   border: '#e2ddd5',
 };
-const dark: Theme = {
+export const dark: Theme = {
   bg: '#141311',
   card: '#201e1b',
   text: '#f1ede7',
@@ -38,6 +39,17 @@ const dark: Theme = {
   border: '#35322d',
 };
 
+export type ThemePreference = 'auto' | 'light' | 'dark';
+
+/** Préférence choisie dans les paramètres (auto = suit le système). */
+export const ThemePreferenceContext = createContext<ThemePreference>('auto');
+
+/** Permet aux paramètres de changer le thème immédiatement. */
+export const ThemeSetterContext = createContext<(p: ThemePreference) => void>(() => {});
+
 export function useTheme(): Theme {
-  return useColorScheme() === 'dark' ? dark : light;
+  const pref = useContext(ThemePreferenceContext);
+  const system = useColorScheme();
+  const mode = pref === 'auto' ? (system === 'dark' ? 'dark' : 'light') : pref;
+  return mode === 'dark' ? dark : light;
 }

@@ -1,9 +1,9 @@
 {
   "formatVersion": 1,
-  "packVersion": "0.0.1-test",
+  "packVersion": "0.0.3-test",
   "meta": {
     "lang": "it",
-    "name": "Italien (pack de test)",
+    "name": "Italien",
     "nativeName": "Italiano",
     "ttsLocale": "it-IT",
     "script": "latin",
@@ -18,15 +18,18 @@
   "themes": [
     {
       "id": "base",
-      "label": "Bases"
+      "label": "Bases",
+      "goals": ["voyage", "conversation", "lecture", "travail"]
     },
     {
       "id": "voyage",
-      "label": "Voyage"
+      "label": "Voyage",
+      "goals": ["voyage", "conversation"]
     },
     {
       "id": "restaurant",
-      "label": "Restaurant"
+      "label": "Restaurant",
+      "goals": ["voyage", "conversation"]
     }
   ],
   "words": [

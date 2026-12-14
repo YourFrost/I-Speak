@@ -65,6 +65,16 @@ export const MIGRATIONS: string[] = [
     PRIMARY KEY (lang, date)
   );
   `,
+  // 2 : thèmes du pack (pour prioriser selon l'objectif)
+  `
+  ALTER TABLE packs ADD COLUMN native_name TEXT NOT NULL DEFAULT '';
+  ALTER TABLE packs ADD COLUMN attributions TEXT NOT NULL DEFAULT '[]';
+
+  CREATE TABLE themes (
+    lang TEXT NOT NULL, id TEXT NOT NULL, label TEXT NOT NULL, goals TEXT NOT NULL,
+    PRIMARY KEY (lang, id)
+  );
+  `,
 ];
 
 export async function migrate(db: Db): Promise<void> {

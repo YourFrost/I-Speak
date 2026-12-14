@@ -3,6 +3,8 @@ import { renderRouter } from 'expo-router/testing-library';
 import { join } from 'node:path';
 import * as Speech from 'expo-speech';
 import { getDb } from '@/db/expoDb';
+import { bootstrap } from '@/bootstrap';
+import { saveProfile } from '@/db/profiles';
 
 jest.mock('@/db/expoDb', () => {
   const { createTestDb } = jest.requireActual('@/db/testDb');
@@ -18,6 +20,15 @@ jest.mock('expo-speech', () => ({
 const root = join(__dirname, '../app');
 
 async function startSession() {
+  const base = await bootstrap();
+  await saveProfile(base.db, {
+    lang: 'it',
+    goal: 'voyage',
+    level: 'debutant',
+    dailyMinutes: 10,
+    placementDone: true,
+    createdAt: 0,
+  });
   const view = await renderRouter(root, { initialUrl: '/' });
   await fireEvent.press(await view.findByText('Commencer la session'));
   return view;

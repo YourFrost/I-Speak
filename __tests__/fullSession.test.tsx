@@ -2,7 +2,8 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import * as Speech from 'expo-speech';
 import { join } from 'node:path';
-import { bootstrap } from '@/bootstrap';
+import { bootstrap, loadActive } from '@/bootstrap';
+import { saveProfile } from '@/db/profiles';
 import { saveCard } from '@/db/cards';
 import { buildCloze } from '@/engine/exercises/cloze';
 import { createScheduler } from '@/engine/scheduler/scheduler';
@@ -25,7 +26,16 @@ const DAY = 86_400_000;
 
 describe('robot : une session entière, tous types d’exercices, jusqu’à l’écoute finale', () => {
   it('se termine proprement et enregistre chaque exercice', async () => {
-    const ctx = await bootstrap();
+    const base = await bootstrap();
+    await saveProfile(base.db, {
+      lang: 'it',
+      goal: 'voyage',
+      level: 'debutant',
+      dailyMinutes: 10,
+      placementDone: true,
+      createdAt: 0,
+    });
+    const ctx = (await loadActive(base))!;
     const sched = createScheduler({ fuzz: false });
     // Cartes déjà travaillées (dues) : 1 révision → phrase à trou, 2 → dictée, 4 → rotation.
     for (const [id, reps] of [

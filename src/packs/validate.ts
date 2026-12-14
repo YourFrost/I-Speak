@@ -29,6 +29,12 @@ export function validatePack(input: unknown): Pack {
   const themeIds = new Set<string>();
   for (const t of p.themes as Record<string, unknown>[]) {
     if (!isObj(t) || !isStr(t.id) || !isStr(t.label)) throw new PackError('Thème invalide.');
+    if (
+      t.goals !== undefined &&
+      (!Array.isArray(t.goals) || t.goals.some((g) => typeof g !== 'string'))
+    ) {
+      throw new PackError(`Thème ${t.id} : goals invalide.`);
+    }
     themeIds.add(t.id);
   }
 

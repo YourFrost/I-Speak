@@ -15,6 +15,8 @@ export interface PackMeta {
 export interface PackTheme {
   id: string;
   label: string;
+  /** Objectifs d'apprentissage (voyage, conversation, lecture, travail) pour lesquels ce thème est prioritaire. */
+  goals?: string[];
 }
 
 export interface PackWord {
