@@ -1,3 +1,4 @@
+import { listDialogues, listFalseFriends, listGrammar, listLessons } from '@/db/content';
 import { createTestDb } from '@/db/testDb';
 import { countDue, getCard, saveCard } from '@/db/cards';
 import { createScheduler } from '@/engine/scheduler/scheduler';
@@ -55,5 +56,17 @@ describe('installPack', () => {
     await saveCard(db, 'it', 's2', c);
     expect(await countDue(db, 'it', c.due - 1)).toBe(0);
     expect(await countDue(db, 'it', c.due)).toBe(1);
+  });
+});
+
+describe('contenu rédigé', () => {
+  it('est installé, remplacé à la réinstallation et listé dans l’ordre', async () => {
+    const db = await createTestDb();
+    await installPack(db, pack, 1000);
+    await installPack(db, pack, 2000);
+    expect(await listLessons(db, 'it')).toHaveLength(1);
+    expect(await listGrammar(db, 'it')).toHaveLength(1);
+    expect(await listFalseFriends(db, 'it')).toHaveLength(1);
+    expect(await listDialogues(db, 'it')).toHaveLength(1);
   });
 });

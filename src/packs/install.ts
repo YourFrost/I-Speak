@@ -37,6 +37,24 @@ export async function installPack(db: Db, pack: Pack, now = Date.now()): Promise
         JSON.stringify(th.goals ?? []),
       ]);
     }
+    await db.run('DELETE FROM content WHERE lang = ?', [lang]);
+    const groups: [string, { id: string }[] | undefined][] = [
+      ['lesson', pack.lessons],
+      ['grammar', pack.grammarNotes],
+      ['falsefriend', pack.falseFriends],
+      ['dialogue', pack.listening],
+    ];
+    for (const [kind, items] of groups) {
+      for (const [i, it] of (items ?? []).entries()) {
+        await db.run('INSERT INTO content (lang,kind,id,position,data) VALUES (?,?,?,?,?)', [
+          lang,
+          kind,
+          it.id,
+          i,
+          JSON.stringify(it),
+        ]);
+      }
+    }
     await db.run('DELETE FROM words WHERE lang = ?', [lang]);
     await db.run('DELETE FROM sentence_words WHERE lang = ?', [lang]);
     for (const w of pack.words) {

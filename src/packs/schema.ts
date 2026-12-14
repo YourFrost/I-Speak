@@ -39,6 +39,33 @@ export interface PackSentence {
   sourceId?: string;
 }
 
+/** Contenu rédigé : `reviewed:false` tant qu'une personne n'a pas relu (affiché « à relire »). */
+export interface PackGrammarNote {
+  id: string;
+  title: string;
+  body: string;
+  reviewed?: boolean;
+}
+export interface PackFalseFriend {
+  id: string;
+  /** Mot de la langue cible : l'encart s'affiche quand une phrase le contient. */
+  target: string;
+  pitfallFr: string;
+  reviewed?: boolean;
+}
+export interface PackLesson {
+  id: string;
+  title: string;
+  blocks: { text: string; it?: string; fr?: string }[];
+  reviewed?: boolean;
+}
+export interface PackDialogue {
+  id: string;
+  title: string;
+  lines: { text: string; fr: string }[];
+  reviewed?: boolean;
+}
+
 export interface Pack {
   formatVersion: number;
   packVersion: string;
@@ -46,10 +73,10 @@ export interface Pack {
   themes: PackTheme[];
   words: PackWord[];
   sentences: PackSentence[];
-  grammarNotes?: { id: string; title: string; body: string; sentenceIds?: string[] }[];
-  falseFriends?: { id: string; target: string; pitfallFr: string; sentenceIds?: string[] }[];
-  lessons?: unknown[];
-  listening?: unknown[];
+  grammarNotes?: PackGrammarNote[];
+  falseFriends?: PackFalseFriend[];
+  lessons?: PackLesson[];
+  listening?: PackDialogue[];
   /** Modules optionnels (ex. alphabet) : ignorés par le moteur v1 mais conservés. */
   modules?: Record<string, unknown>;
 }

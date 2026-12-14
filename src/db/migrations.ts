@@ -75,6 +75,14 @@ export const MIGRATIONS: string[] = [
     PRIMARY KEY (lang, id)
   );
   `,
+  // 3 : contenu rédigé (leçons, notes de grammaire, faux amis, dialogues d'écoute)
+  `
+  CREATE TABLE content (
+    lang TEXT NOT NULL, kind TEXT NOT NULL, id TEXT NOT NULL, position INTEGER NOT NULL,
+    data TEXT NOT NULL,
+    PRIMARY KEY (lang, kind, id)
+  );
+  `,
 ];
 
 export async function migrate(db: Db): Promise<void> {

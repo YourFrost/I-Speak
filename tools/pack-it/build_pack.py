@@ -42,6 +42,8 @@ def main() -> None:
         {"source": "Lemmatisation : simplemma", "license": "MIT", "url": "https://github.com/adbar/simplemma"},
     ]
     pack = assemble(sel, ranks, glosses, tm["lemmas"], tm["themes"], a.pack_version, attributions)
+    content = json.loads((HERE / "content_it.json").read_text())
+    pack.update(content)
     Path(a.out).write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n")
     authors = Counter(s.author or "(anonyme)" for s in sel.sentences)
     credits = ["# Crédits des phrases (Tatoeba, CC BY 2.0 FR)\n", "Nombre de phrases par contributeur·rice :\n"]

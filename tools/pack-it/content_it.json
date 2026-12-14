@@ -1,0 +1,348 @@
+{
+ "lessons": [
+  {
+   "id": "prononciation",
+   "title": "Prononciation : les bases",
+   "reviewed": false,
+   "blocks": [
+    {
+     "text": "L’italien s’écrit presque comme il se prononce : chaque lettre se lit, y compris les voyelles finales. Il n’y a pas de voyelles muettes."
+    },
+    {
+     "text": "Les voyelles sont pures, courtes et nettes (pas de diphtongue). « a, e, i, o, u » se prononcent comme en français ; « u » = « ou » (ex. « luna » = « louna »)."
+    },
+    {
+     "text": "Le « e » final se prononce toujours. Dans « fame », on entend bien « fa-mé »."
+    },
+    {
+     "text": "« c » devant e/i se prononce « tch » ; ailleurs « k ».",
+     "it": "ciao, cena, casa, che",
+     "fr": "tchao, tchéna, kaza, ké"
+    },
+    {
+     "text": "« g » devant e/i se prononce « dj » ; ailleurs comme dans « gare ».",
+     "it": "gelato, gente, gatto, ghiaccio",
+     "fr": "djélato, djénté, gatto, guiatcho"
+    },
+    {
+     "text": "« ch » et « gh » servent à garder le son dur devant e/i.",
+     "it": "che, chi, spaghetti, ghiaccio"
+    },
+    {
+     "text": "« sc » devant e/i se prononce comme « ch » français ; « sch » devant e/i = « sk ».",
+     "it": "scena, pesce, scherzo",
+     "fr": "chéna, péché, skertso"
+    },
+    {
+     "text": "« gn » = « gn » de « montagne » ; « gli » = « ill » de « bouillon » (le son [ʎ]).",
+     "it": "bagno, famiglia, figlio"
+    },
+    {
+     "text": "« z » se prononce « ts » ou « dz » ; « h » ne se prononce jamais.",
+     "it": "grazie, pizza, ho, hanno"
+    },
+    {
+     "text": "Les consonnes doubles se prononcent vraiment doubles : on tient le son un instant. Elles changent le sens.",
+     "it": "pena / penna, caro / carro, sete / sette"
+    },
+    {
+     "text": "L’accent tonique tombe le plus souvent sur l’avant-dernière syllabe. Quand il tombe sur la dernière, il est écrit.",
+     "it": "parlare, città, perché, papà"
+    }
+   ]
+  }
+ ],
+ "grammarNotes": [
+  {
+   "id": "articles",
+   "title": "Les articles : il, lo, la, l’, i, gli, le",
+   "reviewed": false,
+   "body": "Masculin singulier : « il » (il libro), « lo » devant s+consonne, z, gn, ps (lo studente, lo zio), « l’ » devant une voyelle (l’amico). Pluriel masculin : « i » ou « gli ». Féminin : « la » / « l’ » au singulier, « le » au pluriel. Indéfinis : un, uno, una, un’."
+  },
+  {
+   "id": "preps-contractees",
+   "title": "Prépositions contractées : del, al, nel, sul…",
+   "reviewed": false,
+   "body": "Quand « di, a, da, in, su » précèdent l’article défini, elles fusionnent : di + il = del, a + il = al, da + il = dal, in + il = nel, su + il = sul. Au féminin : della, alla, dalla, nella, sulla. Ce n’est pas « de le » ni « à le » ! En français aussi on dit « du » et « au », mais l’italien le fait pour cinq prépositions."
+  },
+  {
+   "id": "essere-avere",
+   "title": "Essere et avere",
+   "reviewed": false,
+   "body": "Essere (être) : sono, sei, è, siamo, siete, sono. Avere (avoir) : ho, hai, ha, abbiamo, avete, hanno. Le « h » de « ho, hai, ha, hanno » est muet : il sert seulement à distinguer « ho » de « o » (ou) et « hanno » de « anno » (an)."
+  },
+  {
+   "id": "pronom-sujet",
+   "title": "Pas besoin du pronom sujet",
+   "reviewed": false,
+   "body": "La terminaison du verbe indique la personne : « parlo » = je parle, « parli » = tu parles. On ajoute « io, tu… » seulement pour insister ou clarifier. « Sono stanco » suffit pour « je suis fatigué »."
+  },
+  {
+   "id": "negation",
+   "title": "La négation : non",
+   "reviewed": false,
+   "body": "On met « non » devant le verbe : « Non so » = je ne sais pas. Avec « niente, nessuno, mai », on garde « non » devant le verbe : « Non vedo nessuno » = je ne vois personne. Une seule négation en français (ne… pas) mais en italien « non » + « nessuno » se combinent."
+  },
+  {
+   "id": "passato-prossimo",
+   "title": "Le passé composé (passato prossimo)",
+   "reviewed": false,
+   "body": "Comme en français : auxiliaire + participe passé. Mais le choix de l’auxiliaire diffère parfois : « sono andato » (aller prend essere), « ho mangiato » (avere). Avec essere, le participe s’accorde avec le sujet : « lei è andata »."
+  },
+  {
+   "id": "genre-nombre",
+   "title": "Genre et nombre : -o / -a / -e / -i",
+   "reviewed": false,
+   "body": "Un nom en -o est le plus souvent masculin (pluriel -i : amico → amici), un nom en -a féminin (pluriel -e : amica → amiche), un nom en -e peut être des deux (pluriel -i : il padre → i padri). Les adjectifs s’accordent : « un ragazzo felice, una ragazza felice »."
+  },
+  {
+   "id": "politesse",
+   "title": "Tutoiement et vouvoiement : tu / Lei",
+   "reviewed": false,
+   "body": "Pour vouvoyer une personne, l’italien emprunte la 3e personne du singulier : « Come sta? » (Comment allez-vous ?), « Scusi » (Excusez-moi) à côté de « Come stai? », « Scusa » (tutoiement). « Voi » ne s’emploie que pour plusieurs personnes."
+  }
+ ],
+ "falseFriends": [
+  {
+   "id": "camera",
+   "target": "camera",
+   "pitfallFr": "« camera » veut dire chambre (pièce), pas caméra. La caméra se dit « telecamera »."
+  },
+  {
+   "id": "libreria",
+   "target": "libreria",
+   "pitfallFr": "« libreria » est une librairie (où l’on achète des livres), pas une bibliothèque. Une bibliothèque : « biblioteca »."
+  },
+  {
+   "id": "pretendere",
+   "target": "pretendere",
+   "pitfallFr": "« pretendere » signifie exiger, pas prétendre. « Prétendre » se dit « sostenere »."
+  },
+  {
+   "id": "attualmente",
+   "target": "attualmente",
+   "pitfallFr": "« attualmente » veut dire en ce moment, pas actuellement au sens de « réellement »."
+  },
+  {
+   "id": "parenti",
+   "target": "parenti",
+   "pitfallFr": "« parenti » désigne les proches de la famille (cousins, oncles…) et pas seulement les parents (père et mère = « genitori »)."
+  },
+  {
+   "id": "sale",
+   "target": "sale",
+   "pitfallFr": "« sale » veut dire sel (« il sale »), pas « sale » (pas propre). Pas propre : « sporco »."
+  },
+  {
+   "id": "burro",
+   "target": "burro",
+   "pitfallFr": "« burro » est le beurre. Un âne se dit « asino »."
+  },
+  {
+   "id": "fattoria",
+   "target": "fattoria",
+   "pitfallFr": "« fattoria » est une ferme, pas une usine. Une usine : « fabbrica »."
+  },
+  {
+   "id": "stanza",
+   "target": "stanza",
+   "pitfallFr": "« stanza » désigne une pièce ou une chambre ; pas une stance (strophe)."
+  },
+  {
+   "id": "magazzino",
+   "target": "magazzino",
+   "pitfallFr": "« magazzino » est un entrepôt, pas un magasin. Un magasin : « negozio »."
+  },
+  {
+   "id": "cognome",
+   "target": "cognome",
+   "pitfallFr": "« cognome » est le nom de famille (« nome » est le prénom)."
+  }
+ ],
+ "listening": [
+  {
+   "id": "cafe",
+   "title": "Au café",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Buongiorno! Cosa prende?",
+     "fr": "Bonjour ! Qu’est-ce que vous prenez ?"
+    },
+    {
+     "text": "Un caffè, per favore.",
+     "fr": "Un café, s’il vous plaît."
+    },
+    {
+     "text": "Subito. Altro?",
+     "fr": "Tout de suite. Autre chose ?"
+    },
+    {
+     "text": "No, grazie. Quant’è?",
+     "fr": "Non, merci. C’est combien ?"
+    }
+   ]
+  },
+  {
+   "id": "presentations",
+   "title": "Se présenter",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Ciao, mi chiamo Marco. E tu?",
+     "fr": "Salut, je m’appelle Marco. Et toi ?"
+    },
+    {
+     "text": "Io sono Anna. Piacere!",
+     "fr": "Moi, c’est Anna. Enchantée !"
+    },
+    {
+     "text": "Sei italiana?",
+     "fr": "Tu es italienne ?"
+    },
+    {
+     "text": "No, sono francese.",
+     "fr": "Non, je suis française."
+    }
+   ]
+  },
+  {
+   "id": "orientation",
+   "title": "Demander son chemin",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Scusi, dov’è la stazione?",
+     "fr": "Excusez-moi, où est la gare ?"
+    },
+    {
+     "text": "Sempre dritto, poi a destra.",
+     "fr": "Tout droit, puis à droite."
+    },
+    {
+     "text": "È lontano?",
+     "fr": "C’est loin ?"
+    },
+    {
+     "text": "No, cinque minuti a piedi.",
+     "fr": "Non, cinq minutes à pied."
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "title": "Au restaurant",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Vorrei un tavolo per due.",
+     "fr": "Je voudrais une table pour deux."
+    },
+    {
+     "text": "Certo. Da questa parte, prego.",
+     "fr": "Bien sûr. Par ici, je vous en prie."
+    },
+    {
+     "text": "Il conto, per favore.",
+     "fr": "L’addition, s’il vous plaît."
+    },
+    {
+     "text": "Arriva subito.",
+     "fr": "Je vous l’apporte tout de suite."
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "title": "À l’hôtel",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Buonasera, ho una prenotazione.",
+     "fr": "Bonsoir, j’ai une réservation."
+    },
+    {
+     "text": "Come si chiama?",
+     "fr": "Comment vous appelez-vous ?"
+    },
+    {
+     "text": "Mi chiamo Rossi. Una camera per due notti.",
+     "fr": "Je m’appelle Rossi. Une chambre pour deux nuits."
+    },
+    {
+     "text": "Va bene. Ecco la chiave.",
+     "fr": "Très bien. Voici la clé."
+    }
+   ]
+  },
+  {
+   "id": "gare",
+   "title": "À la gare",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Un biglietto per Roma, per favore.",
+     "fr": "Un billet pour Rome, s’il vous plaît."
+    },
+    {
+     "text": "Andata e ritorno?",
+     "fr": "Aller-retour ?"
+    },
+    {
+     "text": "Solo andata. A che ora parte il treno?",
+     "fr": "Aller simple. À quelle heure part le train ?"
+    },
+    {
+     "text": "Alle dieci e trenta.",
+     "fr": "À dix heures trente."
+    }
+   ]
+  },
+  {
+   "id": "courses",
+   "title": "Faire les courses",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Mi dà un chilo di pomodori?",
+     "fr": "Vous me donnez un kilo de tomates ?"
+    },
+    {
+     "text": "Certo. Altro?",
+     "fr": "Bien sûr. Autre chose ?"
+    },
+    {
+     "text": "Sì, due bottiglie d’acqua.",
+     "fr": "Oui, deux bouteilles d’eau."
+    },
+    {
+     "text": "Sono otto euro.",
+     "fr": "Ça fait huit euros."
+    }
+   ]
+  },
+  {
+   "id": "telephone",
+   "title": "Au téléphone",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Pronto? Chi parla?",
+     "fr": "Allô ? Qui est à l’appareil ?"
+    },
+    {
+     "text": "Sono Luca. C’è Maria?",
+     "fr": "C’est Luca. Maria est là ?"
+    },
+    {
+     "text": "No, non c’è. Vuoi lasciare un messaggio?",
+     "fr": "Non, elle n’est pas là. Tu veux laisser un message ?"
+    },
+    {
+     "text": "No, richiamo più tardi. Grazie!",
+     "fr": "Non, je rappelle plus tard. Merci !"
+    }
+   ]
+  }
+ ]
+}

@@ -21,6 +21,8 @@ import type { Grade } from '@/engine/grading/grade';
 import { now } from '@/engine/clock';
 import { createScheduler, type AppRating, type Scheduler } from '@/engine/scheduler/scheduler';
 import { buildSession, type SessionItem } from '@/engine/session/build';
+import { dialogueOfDay, falseFriendsIn, listDialogues, listFalseFriends } from '@/db/content';
+import type { PackFalseFriend } from '@/packs/schema';
 import { buildListening, listRecentLearned, type ListeningItem } from '@/engine/session/listening';
 import { recordReview } from '@/engine/session/review';
 import { speak, speakAll, stopSpeaking } from '@/tts/tts';
@@ -46,6 +48,7 @@ export default function Session() {
   const [done, setDone] = useState(0);
   const [listening, setListening] = useState<ListeningItem | null>(null);
   const [showText, setShowText] = useState(false);
+  const [friends, setFriends] = useState<PackFalseFriend[]>([]);
   const startedAt = useRef(0);
   const sched = useRef<Scheduler | null>(null);
 
@@ -62,6 +65,7 @@ export default function Session() {
         oralShare: oralShareFor(c.profile.goal),
         preferredThemes: await themesForGoal(c.db, c.lang, c.profile.goal),
       });
+      setFriends(await listFalseFriends(c.db, c.lang));
       setCtx(c);
       setQueue(items);
       setPhase(phaseFor(items[0]));
@@ -85,7 +89,13 @@ export default function Session() {
   if (!ctx || !queue) return <ActivityIndicator style={{ flex: 1 }} />;
 
   const goListening = async () => {
-    const l = buildListening(await listRecentLearned(ctx.db, ctx.lang, 4));
+    const recent = await listRecentLearned(ctx.db, ctx.lang, 4);
+    // Un dialogue rédigé du pack prend la priorité dès que l'apprenant a vu quelques phrases.
+    const dlg =
+      recent.length >= 3 ? dialogueOfDay(await listDialogues(ctx.db, ctx.lang), now()) : null;
+    const l = dlg
+      ? { title: dlg.title, lines: dlg.lines.map((x, i) => ({ id: `${dlg.id}-${i}`, ...x })) }
+      : buildListening(recent);
     setListening(l);
     setStage(l ? 'listening' : 'end');
   };
@@ -289,6 +299,15 @@ export default function Session() {
                 <>
                   <Feedback grade={result.grade} answer={result.answer} />
                   <SpeakButtons text={item.sentence.text} locale={ctx.ttsLocale} />
+                  {falseFriendsIn(friends, item.sentence.text).map((f) => (
+                    <View
+                      key={f.id}
+                      style={[s.callout, { borderColor: t.warn, backgroundColor: t.card }]}
+                    >
+                      <Text style={{ color: t.warn, fontWeight: '700' }}>Attention, faux ami</Text>
+                      <Text style={{ color: t.text, fontSize: 16 }}>{f.pitfallFr}</Text>
+                    </View>
+                  ))}
                   <View style={{ height: 8 }} />
                   <Button
                     label="Suivant"
@@ -305,6 +324,7 @@ export default function Session() {
 }
 
 const s = StyleSheet.create({
+  callout: { borderWidth: 1, borderRadius: 12, padding: 12, marginTop: 12, gap: 4 },
   wrap: { flexGrow: 1, padding: 24, justifyContent: 'center', gap: 12 },
   title: { fontSize: 26, fontWeight: '700', textAlign: 'center' },
   target: { fontSize: 28, fontWeight: '600' },

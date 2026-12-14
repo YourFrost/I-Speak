@@ -43,6 +43,7 @@ export default function Home() {
           Tes données ne sont pas perdues : va dans Réglages pour exporter une sauvegarde, puis
           relance l’appli.
         </Text>
+        <Button label="Leçons et notes" onPress={() => router.push('/lessons')} secondary />
         <Button label="Réglages" onPress={() => router.push('/settings')} secondary />
       </Screen>
     );
@@ -69,6 +70,7 @@ export default function Home() {
         </Text>
       </View>
       <Button label="Commencer la session" onPress={() => router.push('/review')} />
+      <Button label="Leçons et notes" onPress={() => router.push('/lessons')} secondary />
       <Button label="Réglages" onPress={() => router.push('/settings')} secondary />
     </Screen>
   );

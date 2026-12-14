@@ -31,6 +31,7 @@ function Shell() {
           options={{ title: 'Test de placement', headerBackVisible: false }}
         />
         <Stack.Screen name="settings" options={{ title: 'Réglages' }} />
+        <Stack.Screen name="lessons" options={{ title: 'Leçons et notes' }} />
         <Stack.Screen name="about" options={{ title: 'À propos' }} />
       </Stack>
     </>

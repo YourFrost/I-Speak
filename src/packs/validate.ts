@@ -70,5 +70,40 @@ export function validatePack(input: unknown): Pack {
       if (!themeIds.has(t)) throw new PackError(`Phrase ${s.id} : thème inconnu « ${t} ».`);
     }
   }
+  const checkList = (
+    key: string,
+    fields: string[],
+    extra?: (it: Record<string, unknown>) => void,
+  ) => {
+    const list = p[key];
+    if (list === undefined) return;
+    if (!Array.isArray(list)) throw new PackError(`${key} doit être un tableau.`);
+    const ids = new Set<string>();
+    for (const it of list as Record<string, unknown>[]) {
+      if (!isObj(it) || !isStr(it.id) || fields.some((f) => !isStr(it[f]))) {
+        throw new PackError(`${key} : élément invalide ${JSON.stringify(it)}`);
+      }
+      if (ids.has(it.id)) throw new PackError(`${key} : id dupliqué ${it.id}`);
+      ids.add(it.id);
+      extra?.(it);
+    }
+  };
+  checkList('grammarNotes', ['title', 'body']);
+  checkList('falseFriends', ['target', 'pitfallFr']);
+  checkList('lessons', ['title'], (it) => {
+    if (!Array.isArray(it.blocks) || it.blocks.some((b) => !isObj(b) || !isStr(b.text))) {
+      throw new PackError(`Leçon ${it.id} : blocks invalide.`);
+    }
+  });
+  checkList('listening', ['title'], (it) => {
+    const lines = it.lines;
+    if (
+      !Array.isArray(lines) ||
+      lines.length === 0 ||
+      lines.some((l) => !isObj(l) || !isStr(l.text) || !isStr(l.fr))
+    ) {
+      throw new PackError(`Dialogue ${it.id} : lines invalide.`);
+    }
+  });
   return input as unknown as Pack;
 }
