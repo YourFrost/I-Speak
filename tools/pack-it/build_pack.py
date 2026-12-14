@@ -48,6 +48,8 @@ def main() -> None:
     ]
     pack = assemble(spec, sel, ranks, glosses, tm["lemmas"], tm["themes"], a.pack_version, attributions,
                     json.loads((ldir / "chapters.json").read_text()) if (ldir / "chapters.json").exists() else None)
+    if (ldir / "placement.json").exists():
+        pack["placement"] = json.loads((ldir / "placement.json").read_text())
     if (ldir / "content.json").exists():
         pack.update(json.loads((ldir / "content.json").read_text()))
     Path(out_path).write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n")

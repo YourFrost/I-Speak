@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { bootstrap, loadActive, type AppContext } from '@/bootstrap';
 import { getSetting, SETTING } from '@/db/profiles';
+import { loadChapterViews, scopeFor, type ChapterView } from '@/engine/chapters/progress';
 import { oralShareFor, themesForGoal } from '@/engine/goals';
 import { buildCloze, gradeCloze } from '@/engine/exercises/cloze';
 import { buildDictation, gradeDictation } from '@/engine/exercises/dictation';
@@ -50,6 +51,9 @@ export default function Session() {
   const [showText, setShowText] = useState(false);
   const [friends, setFriends] = useState<PackFalseFriend[]>([]);
   const startedAt = useRef(0);
+  const viewsAtStart = useRef<ChapterView[]>([]);
+  const { chapter } = useLocalSearchParams<{ chapter?: string }>();
+  const [validated, setValidated] = useState<string[]>([]);
   const sched = useRef<Scheduler | null>(null);
 
   useEffect(() => {
@@ -60,10 +64,13 @@ export default function Session() {
       sched.current = createScheduler({
         retention: retention >= 0.7 && retention <= 0.97 ? retention : 0.9,
       });
+      const views = await loadChapterViews(c.db, c.lang);
+      viewsAtStart.current = views;
       const items = await buildSession(c.db, c.lang, now(), {
         minutes: c.profile.dailyMinutes,
         oralShare: oralShareFor(c.profile.goal),
         preferredThemes: await themesForGoal(c.db, c.lang, c.profile.goal),
+        scope: views.length ? scopeFor(views, chapter) : undefined,
       });
       setFriends(await listFalseFriends(c.db, c.lang));
       setCtx(c);
@@ -73,7 +80,7 @@ export default function Session() {
       startedAt.current = now();
     })();
     return () => stopSpeaking();
-  }, [router]);
+  }, [router]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const item = queue?.[0];
 
@@ -85,6 +92,22 @@ export default function Session() {
       (phase === 'ask' && (item.kind === 'dictation' || item.kind === 'shadowing'));
     if (auto) speak(item.sentence.text, ctx.ttsLocale);
   }, [ctx, item?.sentence.id, item?.kind, phase, stage]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // À la fin : quels chapitres viennent d'être validés ?
+  useEffect(() => {
+    if (stage !== 'end' || !ctx) return;
+    (async () => {
+      const before = new Set(
+        viewsAtStart.current.filter((v) => v.state === 'done').map((v) => v.chapter.id),
+      );
+      const after = await loadChapterViews(ctx.db, ctx.lang);
+      setValidated(
+        after
+          .filter((v) => v.state === 'done' && !before.has(v.chapter.id))
+          .map((v) => v.chapter.title),
+      );
+    })();
+  }, [stage, ctx]);
 
   if (!ctx || !queue) return <ActivityIndicator style={{ flex: 1 }} />;
 
@@ -162,6 +185,11 @@ export default function Session() {
         <Text style={[s.muted, { color: t.muted, textAlign: 'center' }]}>
           {done} phrase(s) travaillée(s).
         </Text>
+        {validated.map((title) => (
+          <Text key={title} style={[s.title, { color: t.ok, fontSize: 18 }]}>
+            Chapitre validé : {title}
+          </Text>
+        ))}
         <View style={{ height: 24 }} />
         <Button label="Retour à l’accueil" onPress={() => router.back()} />
       </View>

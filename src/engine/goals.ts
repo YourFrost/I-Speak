@@ -26,18 +26,24 @@ export async function themesForGoal(db: Db, lang: string, goal: Goal): Promise<s
   return rows.filter((r) => (JSON.parse(r.goals) as string[]).includes(goal)).map((r) => r.id);
 }
 
-export const LEVELS: {
-  id: 'debutant' | 'notions' | 'intermediaire';
-  label: string;
-  hint: string;
-}[] = [
-  { id: 'debutant', label: 'Débutant complet', hint: 'Je pars de zéro' },
-  { id: 'notions', label: 'Quelques notions', hint: 'Je connais quelques mots et expressions' },
-  {
-    id: 'intermediaire',
-    label: 'Intermédiaire',
-    hint: 'Je me débrouille déjà, je veux consolider',
-  },
+export const LEVEL_CHOICES: { id: 'debutant' | 'quiz' | 'manual'; label: string; hint: string }[] =
+  [
+    {
+      id: 'debutant',
+      label: 'Débutant complet',
+      hint: 'Je pars de zéro : parcours depuis le chapitre 1',
+    },
+    {
+      id: 'quiz',
+      label: 'Passer le quiz de niveau',
+      hint: 'Des épreuves variées pour estimer ta tranche de niveau (A1 à B2)',
+    },
+    { id: 'manual', label: 'Je connais mon niveau', hint: 'Je le choisis moi-même' },
+  ];
+
+export const QUIZ_LENGTHS: { n: number; label: string; hint: string }[] = [
+  { n: 12, label: 'Rapide — 12 épreuves', hint: 'Environ 3 minutes' },
+  { n: 20, label: 'Complet — 20 épreuves', hint: 'Environ 5 minutes, plus précis' },
 ];
 
 export const MINUTES = [5, 10, 15, 20] as const;

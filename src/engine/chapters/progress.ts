@@ -5,19 +5,22 @@ import type { PackChapter } from '@/packs/schema';
 /** Part de mots acquis qui valide un chapitre et ouvre le suivant. */
 export const VALIDATE_AT = 0.8;
 
+export const ACQUIRED_STABILITY_DAYS = 2.5;
+
 const OPEN_STEP = '__open__';
 
 /**
- * Mots « acquis » : au moins une carte qui les contient est passée en phase de révision (FSRS état 2),
- * ou le mot a été marqué connu par le quiz de niveau.
+ * Mots « acquis » : au moins une carte qui les contient a été réussie (FSRS en révision, stabilité ≥ 2,5 j,
+ * ce qu'atteint une réponse « bien »), ou le mot a été marqué connu par le quiz de niveau. Une phrase ratée
+ * (stabilité < 1 j) ne compte pas.
  */
 export async function acquiredWordIds(db: Db, lang: string): Promise<Set<string>> {
   const rows = await db.all<{ word_id: string }>(
     `SELECT DISTINCT sw.word_id FROM cards c
        JOIN sentence_words sw ON sw.lang=c.lang AND sw.sentence_id=c.sentence_id
-      WHERE c.lang=? AND (c.state=2 OR c.known_by_placement=1)
+      WHERE c.lang=? AND ((c.state=2 AND c.stability>=?) OR c.known_by_placement=1)
      UNION SELECT word_id FROM word_status WHERE lang=? AND status IN ('retained','known_placement')`,
-    [lang, lang],
+    [lang, ACQUIRED_STABILITY_DAYS, lang],
   );
   return new Set(rows.map((r) => r.word_id));
 }

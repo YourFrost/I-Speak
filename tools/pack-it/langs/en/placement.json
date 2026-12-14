@@ -1,0 +1,602 @@
+[
+ {
+  "id": "q1",
+  "type": "vocab",
+  "level": "A1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "house",
+  "choices": [
+   "chat",
+   "voiture",
+   "maison",
+   "rue"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q2",
+  "type": "vocab",
+  "level": "A1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "water",
+  "choices": [
+   "lait",
+   "pain",
+   "vin",
+   "eau"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q3",
+  "type": "vocab",
+  "level": "A1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "friend",
+  "choices": [
+   "frère",
+   "ami",
+   "patron",
+   "voisin"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q4",
+  "type": "grammar",
+  "level": "A1",
+  "prompt": "Complète la phrase.",
+  "text": "I ___ French.",
+  "choices": [
+   "be",
+   "are",
+   "am",
+   "is"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q5",
+  "type": "grammar",
+  "level": "A1",
+  "prompt": "Complète la phrase.",
+  "text": "She ___ two brothers.",
+  "choices": [
+   "is",
+   "has",
+   "have",
+   "haves"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q6",
+  "type": "grammar",
+  "level": "A1",
+  "prompt": "Complète la phrase.",
+  "text": "I ___ like coffee.",
+  "choices": [
+   "not",
+   "no",
+   "don't",
+   "doesn't"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q7",
+  "type": "reading",
+  "level": "A1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Where is the station?",
+  "choices": [
+   "Quelle heure est-il ?",
+   "Comment vas-tu ?",
+   "Combien ça coûte ?",
+   "Où est la gare ?"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q8",
+  "type": "reading",
+  "level": "A1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "I would like a coffee, please.",
+  "choices": [
+   "Il boit un café.",
+   "Je voudrais un café, s'il vous plaît.",
+   "Où est le café ?",
+   "J'aime le café."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q9",
+  "type": "listening",
+  "level": "A1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "How are you today?",
+  "choices": [
+   "Où vas-tu aujourd'hui ?",
+   "Qui es-tu ?",
+   "Comment vas-tu aujourd'hui ?",
+   "Quel jour sommes-nous ?"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q10",
+  "type": "listening",
+  "level": "A1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "My name is Luke.",
+  "choices": [
+   "J'habite chez Luke.",
+   "Luke est mon frère.",
+   "Je cherche Luke.",
+   "Je m'appelle Luke."
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q11",
+  "type": "vocab",
+  "level": "A2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "ticket",
+  "choices": [
+   "carte",
+   "billet",
+   "valise",
+   "clé"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q12",
+  "type": "vocab",
+  "level": "A2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "week",
+  "choices": [
+   "heure",
+   "mois",
+   "année",
+   "semaine"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q13",
+  "type": "vocab",
+  "level": "A2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "surname",
+  "choices": [
+   "âge",
+   "adresse",
+   "nom de famille",
+   "prénom"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q14",
+  "type": "grammar",
+  "level": "A2",
+  "prompt": "Complète la phrase.",
+  "text": "Yesterday I ___ to the cinema.",
+  "choices": [
+   "go",
+   "goes",
+   "went",
+   "going"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q15",
+  "type": "grammar",
+  "level": "A2",
+  "prompt": "Complète la phrase.",
+  "text": "He ___ TV when I called.",
+  "choices": [
+   "watches",
+   "has watch",
+   "watch",
+   "was watching"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q16",
+  "type": "grammar",
+  "level": "A2",
+  "prompt": "Complète la phrase.",
+  "text": "This book is ___ than that one.",
+  "choices": [
+   "more interesting",
+   "most interesting",
+   "interestinger",
+   "more interested"
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q17",
+  "type": "reading",
+  "level": "A2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "I missed the train and had to wait for an hour.",
+  "choices": [
+   "J'ai raté le train et j'ai dû attendre une heure.",
+   "Je vais prendre le train dans une heure.",
+   "J'ai pris le train et j'ai attendu une heure.",
+   "Le train est parti à l'heure."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q18",
+  "type": "reading",
+  "level": "A2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "I don't work tomorrow because it's a holiday.",
+  "choices": [
+   "Il y a une fête chez moi demain.",
+   "Je ne travaille pas demain car c'est férié.",
+   "Demain je travaille toute la journée.",
+   "Hier je n'ai pas travaillé."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q19",
+  "type": "listening",
+  "level": "A2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "I'd like to book a table for tonight.",
+  "choices": [
+   "La table est réservée pour demain.",
+   "Je voudrais réserver une table pour ce soir.",
+   "Nous avons mangé hier soir.",
+   "Je voudrais acheter une table."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q20",
+  "type": "listening",
+  "level": "A2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "How much does this dress cost?",
+  "choices": [
+   "J'aime ce vêtement.",
+   "Où as-tu acheté cette robe ?",
+   "Cette robe est trop chère.",
+   "Combien coûte cette robe ?"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q21",
+  "type": "vocab",
+  "level": "B1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "although",
+  "choices": [
+   "bien que",
+   "avant",
+   "pendant",
+   "donc"
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q22",
+  "type": "vocab",
+  "level": "B1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "achieve",
+  "choices": [
+   "oublier",
+   "atteindre / réaliser",
+   "prêter",
+   "refuser"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q23",
+  "type": "vocab",
+  "level": "B1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "daily",
+  "choices": [
+   "solide",
+   "rare",
+   "ancien",
+   "quotidien"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q24",
+  "type": "grammar",
+  "level": "B1",
+  "prompt": "Complète la phrase.",
+  "text": "If I had more time, I ___ more.",
+  "choices": [
+   "read",
+   "would read",
+   "am reading",
+   "will read"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q25",
+  "type": "grammar",
+  "level": "B1",
+  "prompt": "Complète la phrase.",
+  "text": "I have lived here ___ two years.",
+  "choices": [
+   "during",
+   "for",
+   "since",
+   "from"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q26",
+  "type": "grammar",
+  "level": "B1",
+  "prompt": "Complète la phrase.",
+  "text": "This is the book ___ I told you about.",
+  "choices": [
+   "where",
+   "what",
+   "who",
+   "that"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q27",
+  "type": "reading",
+  "level": "B1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "If it hadn't been for your help, I wouldn't have made it.",
+  "choices": [
+   "Sans ton aide, je n'y serais pas arrivé.",
+   "Grâce à ton aide, j'y suis arrivé.",
+   "Tu n'as pas voulu m'aider.",
+   "Je n'ai pas eu besoin de ton aide."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q28",
+  "type": "reading",
+  "level": "B1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "I moved here two years ago, but I still haven't got used to the weather.",
+  "choices": [
+   "J'ai déménagé ici il y a deux ans mais je ne me suis toujours pas habitué au temps.",
+   "Je vais déménager dans deux ans à cause du temps.",
+   "J'adore le temps d'ici depuis deux ans.",
+   "Je viens d'arriver et le temps me plaît."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q29",
+  "type": "listening",
+  "level": "B1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "You should talk to your boss before you decide.",
+  "choices": [
+   "Ton chef a décidé sans toi.",
+   "Tu as parlé à ton chef après avoir décidé.",
+   "Je vais parler à ton chef.",
+   "Tu devrais parler à ton chef avant de décider."
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q30",
+  "type": "listening",
+  "level": "B1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "I haven't managed to find a flat yet.",
+  "choices": [
+   "J'ai déjà trouvé un appartement.",
+   "Je n'ai pas encore réussi à trouver un appartement.",
+   "Je n'ai pas besoin d'appartement.",
+   "Mon appartement est trop cher."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q31",
+  "type": "vocab",
+  "level": "B2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "nevertheless",
+  "choices": [
+   "autrefois",
+   "jamais",
+   "ailleurs",
+   "néanmoins"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q32",
+  "type": "vocab",
+  "level": "B2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "reliable",
+  "choices": [
+   "fiable",
+   "rapide",
+   "agréable",
+   "flexible"
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q33",
+  "type": "vocab",
+  "level": "B2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "reluctant",
+  "choices": [
+   "impatient",
+   "fatigué",
+   "réticent",
+   "reconnaissant"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q34",
+  "type": "grammar",
+  "level": "B2",
+  "prompt": "Complète la phrase.",
+  "text": "Had I known, I ___ told you.",
+  "choices": [
+   "will have",
+   "would",
+   "would have",
+   "had"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q35",
+  "type": "grammar",
+  "level": "B2",
+  "prompt": "Complète la phrase.",
+  "text": "He suggested that she ___ a doctor.",
+  "choices": [
+   "sees",
+   "saw",
+   "see",
+   "seeing"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q36",
+  "type": "grammar",
+  "level": "B2",
+  "prompt": "Complète la phrase.",
+  "text": "It's a problem ___ solution isn't simple.",
+  "choices": [
+   "who's",
+   "of what",
+   "whose",
+   "which"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q37",
+  "type": "reading",
+  "level": "B2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Despite the difficulties, the project was completed on schedule.",
+  "choices": [
+   "Malgré les difficultés, le projet a été terminé dans les délais.",
+   "Le projet n'a pas rencontré de difficultés.",
+   "À cause des difficultés, le projet a été abandonné.",
+   "Le projet est en retard sur le calendrier."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q38",
+  "type": "reading",
+  "level": "B2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "The company decided to cut costs without giving up quality.",
+  "choices": [
+   "L'entreprise a renoncé à la qualité pour réduire les coûts.",
+   "L'entreprise a augmenté ses prix pour améliorer la qualité.",
+   "L'entreprise ne contrôle plus ses coûts.",
+   "L'entreprise a décidé de réduire les coûts sans renoncer à la qualité."
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q39",
+  "type": "listening",
+  "level": "B2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "I would have preferred it if you had warned me in advance.",
+  "choices": [
+   "J'aurais préféré que tu me préviennes à l'avance.",
+   "Je préfère que tu me préviennes demain.",
+   "Tu m'as prévenu trop tard et je suis content.",
+   "Je t'ai prévenu hier."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q40",
+  "type": "listening",
+  "level": "B2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "As far as I'm concerned, the matter is closed.",
+  "choices": [
+   "En ce qui me concerne, la question est close.",
+   "Je ne suis pas concerné par la question.",
+   "La question reste ouverte.",
+   "Cette question me concerne beaucoup."
+  ],
+  "answer": 0,
+  "reviewed": false
+ }
+]

@@ -49,3 +49,25 @@ describe.each([
     }
   });
 });
+
+describe.each([
+  ['it', require('../../packs/it.pack.json')],
+  ['en', require('../../packs/en.pack.json')],
+])('banque du quiz de niveau %s', (_lang, raw) => {
+  const items = validatePack(raw).placement ?? [];
+  it('couvre les 4 paliers et les 4 types d’épreuves', () => {
+    for (const level of ['A1', 'A2', 'B1', 'B2']) {
+      for (const type of ['vocab', 'grammar', 'reading', 'listening']) {
+        expect(
+          items.filter((i) => i.level === level && i.type === type).length,
+        ).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+  it('a une bonne réponse distincte des mauvaises', () => {
+    for (const i of items) {
+      expect(new Set(i.choices).size).toBe(i.choices.length);
+      if (i.type === 'grammar') expect(i.text).toContain('___');
+    }
+  });
+});

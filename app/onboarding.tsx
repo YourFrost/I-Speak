@@ -2,19 +2,31 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { bootstrap, type PackInfo } from '@/bootstrap';
+import { listChapters } from '@/db/content';
 import {
   listProfiles,
   saveProfile,
   setSetting,
   SETTING,
+  type Cefr,
   type Goal,
   type Level,
 } from '@/db/profiles';
-import { GOALS, LEVELS, MINUTES } from '@/engine/goals';
+import { GOALS, LEVEL_CHOICES, MINUTES, QUIZ_LENGTHS } from '@/engine/goals';
+import { applyStart, startIndexForCefr } from '@/engine/placement/start';
 import { Button } from '@/ui/Button';
 import { Choices } from '@/ui/Choice';
 import { Screen } from '@/ui/Screen';
 import { useTheme } from '@/ui/theme';
+
+type LevelChoice = 'debutant' | 'quiz' | 'manual';
+
+const CEFR_OPTIONS: { id: Cefr; label: string; hint: string }[] = [
+  { id: 'A1', label: 'A1 — Débutant', hint: 'Je comprends et je dis des phrases très simples' },
+  { id: 'A2', label: 'A2 — Élémentaire', hint: 'Je me débrouille dans les situations courantes' },
+  { id: 'B1', label: 'B1 — Intermédiaire', hint: 'Je suis une conversation et je raconte' },
+  { id: 'B2', label: 'B2 — Avancé', hint: 'Je parle avec aisance et nuance' },
+];
 
 const STEPS = ['Langue', 'Objectif', 'Niveau', 'Temps quotidien'] as const;
 
@@ -26,7 +38,9 @@ export default function Onboarding() {
   const [step, setStep] = useState(0);
   const [lang, setLang] = useState<string | null>(null);
   const [goal, setGoal] = useState<Goal | null>(null);
-  const [level, setLevel] = useState<Level | null>(null);
+  const [levelChoice, setLevelChoice] = useState<LevelChoice | null>(null);
+  const [quizLength, setQuizLength] = useState<number | null>(null);
+  const [cefr, setCefr] = useState<Cefr | null>(null);
   const [minutes, setMinutes] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -52,23 +66,37 @@ export default function Onboarding() {
     );
   }
 
-  const valid = [lang, goal, level, minutes][step] !== null;
+  const levelOk =
+    levelChoice === 'debutant' ||
+    (levelChoice === 'quiz' && quizLength !== null) ||
+    (levelChoice === 'manual' && cefr !== null);
+  const valid = step === 2 ? levelOk : [lang, goal, null, minutes][step] !== null;
   const last = step === STEPS.length - 1;
 
   const finish = async () => {
-    if (!lang || !goal || !level || !minutes) return;
+    if (!lang || !goal || !levelChoice || !minutes) return;
     setSaving(true);
     const { db } = await bootstrap();
+    const level: Level =
+      levelChoice === 'debutant'
+        ? 'debutant'
+        : cefr === 'B1' || cefr === 'B2'
+          ? 'intermediaire'
+          : 'notions';
     await saveProfile(db, {
       lang,
       goal,
       level,
       dailyMinutes: minutes,
-      placementDone: level === 'debutant',
+      placementDone: levelChoice !== 'quiz',
       createdAt: Date.now(),
     });
     await setSetting(db, SETTING.activeLang, lang);
-    router.replace(level === 'debutant' ? '/' : '/placement');
+    if (levelChoice === 'quiz') return router.replace(`/quiz?n=${quizLength}`);
+    const chapters = await listChapters(db, lang);
+    const start = levelChoice === 'manual' && cefr ? startIndexForCefr(cefr, chapters.length) : 0;
+    await applyStart(db, lang, chapters, start, levelChoice === 'manual' ? cefr : null);
+    router.replace('/');
   };
 
   return (
@@ -96,10 +124,26 @@ export default function Onboarding() {
       {step === 2 && (
         <>
           <Text style={{ color: t.muted, fontSize: 15 }}>
-            Si tu n’es pas débutant, un test rapide (une dizaine de mots) évitera de te faire
-            réviser ce que tu sais déjà.
+            Ton niveau décide du chapitre où ton parcours commence : les chapitres précédents sont
+            considérés comme acquis.
           </Text>
-          <Choices options={LEVELS} value={level} onChange={setLevel} />
+          <Choices options={LEVEL_CHOICES} value={levelChoice} onChange={setLevelChoice} />
+          {levelChoice === 'quiz' && (
+            <>
+              <Text style={{ color: t.muted, fontSize: 15 }}>
+                Vocabulaire, grammaire, lecture et écoute : le quiz s’adapte à tes réponses. Ne
+                devine pas, « je ne sais pas » est une bonne réponse.
+              </Text>
+              <Choices
+                options={QUIZ_LENGTHS.map((q) => ({ id: q.n, label: q.label, hint: q.hint }))}
+                value={quizLength}
+                onChange={setQuizLength}
+              />
+            </>
+          )}
+          {levelChoice === 'manual' && (
+            <Choices options={CEFR_OPTIONS} value={cefr} onChange={setCefr} />
+          )}
         </>
       )}
       {step === 3 && (
@@ -117,7 +161,7 @@ export default function Onboarding() {
       )}
       <View style={{ height: 8 }} />
       <Button
-        label={last ? (level === 'debutant' ? 'Commencer' : 'Continuer vers le test') : 'Suivant'}
+        label={last ? (levelChoice === 'quiz' ? 'Continuer vers le quiz' : 'Commencer') : 'Suivant'}
         onPress={last ? finish : () => setStep(step + 1)}
         disabled={!valid || saving}
       />

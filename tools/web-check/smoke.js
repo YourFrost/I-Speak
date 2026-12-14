@@ -37,6 +37,7 @@ const BASE = 'http://localhost:8099/I-Speak/';
   await page.goto(BASE);
   await page.getByText('Étape 1 sur 4').waitFor({ timeout: 20000 });
   await shot('onb1');
+  await click('Italien');
   await click('Suivant');
   await click('Voyage');
   await shot('onb2');

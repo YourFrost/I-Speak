@@ -1,0 +1,602 @@
+[
+ {
+  "id": "q1",
+  "type": "vocab",
+  "level": "A1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "casa",
+  "choices": [
+   "chat",
+   "voiture",
+   "maison",
+   "rue"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q2",
+  "type": "vocab",
+  "level": "A1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "mangiare",
+  "choices": [
+   "dormir",
+   "courir",
+   "boire",
+   "manger"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q3",
+  "type": "vocab",
+  "level": "A1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "acqua",
+  "choices": [
+   "lait",
+   "eau",
+   "vin",
+   "pain"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q4",
+  "type": "grammar",
+  "level": "A1",
+  "prompt": "Complète la phrase.",
+  "text": "Io ___ francese.",
+  "choices": [
+   "siamo",
+   "è",
+   "sono",
+   "sei"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q5",
+  "type": "grammar",
+  "level": "A1",
+  "prompt": "Complète la phrase.",
+  "text": "___ casa è grande.",
+  "choices": [
+   "Lo",
+   "La",
+   "Il",
+   "I"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q6",
+  "type": "grammar",
+  "level": "A1",
+  "prompt": "Complète la phrase.",
+  "text": "Marco ___ due fratelli.",
+  "choices": [
+   "hai",
+   "hanno",
+   "ha",
+   "ho"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q7",
+  "type": "reading",
+  "level": "A1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Dove è la stazione?",
+  "choices": [
+   "Quelle heure est-il ?",
+   "Comment vas-tu ?",
+   "Combien ça coûte ?",
+   "Où est la gare ?"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q8",
+  "type": "reading",
+  "level": "A1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Vorrei un caffè, per favore.",
+  "choices": [
+   "Il boit un café.",
+   "Je voudrais un café, s'il vous plaît.",
+   "Où est le café ?",
+   "J'aime le café."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q9",
+  "type": "listening",
+  "level": "A1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Buongiorno, come stai?",
+  "choices": [
+   "Bonsoir, bonne nuit.",
+   "Merci beaucoup.",
+   "Bonjour, comment vas-tu ?",
+   "Excusez-moi, où est la gare ?"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q10",
+  "type": "listening",
+  "level": "A1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Mi chiamo Luca.",
+  "choices": [
+   "J'habite à Luca.",
+   "Luca est mon frère.",
+   "Je cherche Luca.",
+   "Je m'appelle Luca."
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q11",
+  "type": "vocab",
+  "level": "A2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "biglietto",
+  "choices": [
+   "carte",
+   "billet",
+   "valise",
+   "clé"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q12",
+  "type": "vocab",
+  "level": "A2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "settimana",
+  "choices": [
+   "heure",
+   "mois",
+   "année",
+   "semaine"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q13",
+  "type": "vocab",
+  "level": "A2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "cognome",
+  "choices": [
+   "âge",
+   "adresse",
+   "nom de famille",
+   "prénom"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q14",
+  "type": "grammar",
+  "level": "A2",
+  "prompt": "Complète la phrase.",
+  "text": "Ieri ___ al cinema.",
+  "choices": [
+   "vado",
+   "andando",
+   "sono andato",
+   "andrò"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q15",
+  "type": "grammar",
+  "level": "A2",
+  "prompt": "Complète la phrase.",
+  "text": "Vado ___ stazione.",
+  "choices": [
+   "della",
+   "sulla",
+   "nella",
+   "alla"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q16",
+  "type": "grammar",
+  "level": "A2",
+  "prompt": "Complète la phrase.",
+  "text": "Maria è ___ di Paolo.",
+  "choices": [
+   "più alta",
+   "più alto",
+   "alta più",
+   "molto alto"
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q17",
+  "type": "reading",
+  "level": "A2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Ho perso il treno e ho dovuto aspettare un'ora.",
+  "choices": [
+   "J'ai raté le train et j'ai dû attendre une heure.",
+   "Je vais prendre le train dans une heure.",
+   "J'ai pris le train et j'ai attendu une heure.",
+   "Le train est parti à l'heure."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q18",
+  "type": "reading",
+  "level": "A2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Domani non lavoro perché è festa.",
+  "choices": [
+   "Il y a une fête chez moi demain.",
+   "Demain je ne travaille pas car c'est férié.",
+   "Demain je travaille toute la journée.",
+   "Hier je n'ai pas travaillé."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q19",
+  "type": "listening",
+  "level": "A2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Vorrei prenotare un tavolo per stasera.",
+  "choices": [
+   "La table est réservée pour demain.",
+   "Je voudrais réserver une table pour ce soir.",
+   "Nous avons mangé hier soir.",
+   "Je voudrais acheter une table."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q20",
+  "type": "listening",
+  "level": "A2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Quanto costa questo vestito?",
+  "choices": [
+   "J'aime ce vêtement.",
+   "Où as-tu acheté cette robe ?",
+   "Cette robe est trop chère.",
+   "Combien coûte cette robe ?"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q21",
+  "type": "vocab",
+  "level": "B1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "nonostante",
+  "choices": [
+   "malgré",
+   "avant",
+   "pendant",
+   "donc"
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q22",
+  "type": "vocab",
+  "level": "B1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "raggiungere",
+  "choices": [
+   "oublier",
+   "atteindre",
+   "prêter",
+   "refuser"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q23",
+  "type": "vocab",
+  "level": "B1",
+  "prompt": "Que signifie ce mot ?",
+  "text": "quotidiano",
+  "choices": [
+   "solide",
+   "rare",
+   "ancien",
+   "quotidien"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q24",
+  "type": "grammar",
+  "level": "B1",
+  "prompt": "Complète la phrase.",
+  "text": "Se avessi più tempo, ___ di più.",
+  "choices": [
+   "leggerò",
+   "leggerei",
+   "ho letto",
+   "leggo"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q25",
+  "type": "grammar",
+  "level": "B1",
+  "prompt": "Complète la phrase.",
+  "text": "Penso che lui ___ ragione.",
+  "choices": [
+   "avrà",
+   "abbia",
+   "ha",
+   "aveva"
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q26",
+  "type": "grammar",
+  "level": "B1",
+  "prompt": "Complète la phrase.",
+  "text": "Questo è il libro di ___ ti ho parlato.",
+  "choices": [
+   "chi",
+   "che",
+   "quale",
+   "cui"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q27",
+  "type": "reading",
+  "level": "B1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Se non fosse stato per il tuo aiuto, non ce l'avrei fatta.",
+  "choices": [
+   "Sans ton aide, je n'y serais pas arrivé.",
+   "Grâce à ton aide, j'y suis arrivé.",
+   "Tu n'as pas voulu m'aider.",
+   "Je n'ai pas eu besoin de ton aide."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q28",
+  "type": "reading",
+  "level": "B1",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Mi sono trasferito qui da due anni, ma non mi sono ancora abituato al clima.",
+  "choices": [
+   "Je me suis installé ici il y a deux ans mais je ne me suis pas encore habitué au climat.",
+   "Je vais déménager dans deux ans à cause du climat.",
+   "J'aime beaucoup le climat d'ici depuis deux ans.",
+   "Je viens d'arriver et le climat me plaît."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q29",
+  "type": "listening",
+  "level": "B1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Dovresti parlarne con il tuo capo prima di decidere.",
+  "choices": [
+   "Ton chef a décidé sans toi.",
+   "Tu as parlé à ton chef après avoir décidé.",
+   "Je vais parler à ton chef.",
+   "Tu devrais en parler à ton chef avant de décider."
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q30",
+  "type": "listening",
+  "level": "B1",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Non sono ancora riuscito a trovare un appartamento.",
+  "choices": [
+   "J'ai déjà trouvé un appartement.",
+   "Je n'ai pas encore réussi à trouver un appartement.",
+   "Je n'ai pas besoin d'appartement.",
+   "Mon appartement est trop cher."
+  ],
+  "answer": 1,
+  "reviewed": false
+ },
+ {
+  "id": "q31",
+  "type": "vocab",
+  "level": "B2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "sebbene",
+  "choices": [
+   "à moins que",
+   "parce que",
+   "afin que",
+   "bien que"
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q32",
+  "type": "vocab",
+  "level": "B2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "imprescindibile",
+  "choices": [
+   "indispensable",
+   "imprécis",
+   "impossible",
+   "imprévisible"
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q33",
+  "type": "vocab",
+  "level": "B2",
+  "prompt": "Que signifie ce mot ?",
+  "text": "affidabile",
+  "choices": [
+   "flexible",
+   "agréable",
+   "fiable",
+   "rapide"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q34",
+  "type": "grammar",
+  "level": "B2",
+  "prompt": "Complète la phrase.",
+  "text": "Sebbene ___ stanco, ha continuato a lavorare.",
+  "choices": [
+   "era",
+   "è stato",
+   "fosse",
+   "sarà"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q35",
+  "type": "grammar",
+  "level": "B2",
+  "prompt": "Complète la phrase.",
+  "text": "Se l'avessi saputo, te l'___ detto.",
+  "choices": [
+   "ho",
+   "avevo",
+   "avrei",
+   "avessi"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q36",
+  "type": "grammar",
+  "level": "B2",
+  "prompt": "Complète la phrase.",
+  "text": "È un problema ___ soluzione non è semplice.",
+  "choices": [
+   "di cui",
+   "cui",
+   "la cui",
+   "che"
+  ],
+  "answer": 2,
+  "reviewed": false
+ },
+ {
+  "id": "q37",
+  "type": "reading",
+  "level": "B2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "Nonostante le difficoltà, il progetto è stato portato a termine nei tempi previsti.",
+  "choices": [
+   "Malgré les difficultés, le projet a été mené à terme dans les délais.",
+   "Le projet n'a pas rencontré de difficultés.",
+   "À cause des difficultés, le projet a été abandonné.",
+   "Le projet est en retard sur le calendrier."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q38",
+  "type": "reading",
+  "level": "B2",
+  "prompt": "Que signifie cette phrase ?",
+  "text": "L'azienda ha deciso di ridurre i costi senza rinunciare alla qualità.",
+  "choices": [
+   "L'entreprise a renoncé à la qualité pour réduire les coûts.",
+   "L'entreprise a augmenté ses prix pour améliorer la qualité.",
+   "L'entreprise ne contrôle plus ses coûts.",
+   "L'entreprise a décidé de réduire les coûts sans renoncer à la qualité."
+  ],
+  "answer": 3,
+  "reviewed": false
+ },
+ {
+  "id": "q39",
+  "type": "listening",
+  "level": "B2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Avrei preferito che tu mi avessi avvertito in anticipo.",
+  "choices": [
+   "J'aurais préféré que tu me préviennes à l'avance.",
+   "Je préfère que tu me préviennes demain.",
+   "Tu m'as prévenu trop tard et je suis content.",
+   "Je t'ai prévenu hier."
+  ],
+  "answer": 0,
+  "reviewed": false
+ },
+ {
+  "id": "q40",
+  "type": "listening",
+  "level": "B2",
+  "prompt": "Écoute, puis choisis ce que tu as compris.",
+  "text": "Per quanto mi riguarda, la questione è chiusa.",
+  "choices": [
+   "En ce qui me concerne, la question est close.",
+   "Je ne suis pas concerné par la question.",
+   "La question reste ouverte.",
+   "Cette question me concerne beaucoup."
+  ],
+  "answer": 0,
+  "reviewed": false
+ }
+]

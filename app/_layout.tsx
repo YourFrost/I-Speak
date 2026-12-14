@@ -26,11 +26,9 @@ function Shell() {
         <Stack.Screen name="index" options={{ title: 'I-Speak' }} />
         <Stack.Screen name="review" options={{ title: 'Session', headerBackTitle: 'Accueil' }} />
         <Stack.Screen name="onboarding" options={{ title: 'Bienvenue' }} />
-        <Stack.Screen
-          name="placement"
-          options={{ title: 'Test de placement', headerBackVisible: false }}
-        />
+        <Stack.Screen name="quiz" options={{ title: 'Quiz de niveau', headerBackVisible: false }} />
         <Stack.Screen name="settings" options={{ title: 'Réglages' }} />
+        <Stack.Screen name="chapter/[id]" options={{ title: 'Chapitre' }} />
         <Stack.Screen name="lessons" options={{ title: 'Leçons et notes' }} />
         <Stack.Screen name="about" options={{ title: 'À propos' }} />
       </Stack>

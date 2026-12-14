@@ -20,7 +20,7 @@ import {
   type Goal,
   type Profile,
 } from '@/db/profiles';
-import { GOALS, LEVELS, MINUTES } from '@/engine/goals';
+import { GOALS, MINUTES } from '@/engine/goals';
 import { disableReminder, enableReminder, REMINDER_SUPPORTED } from '@/notifications';
 import { Button } from '@/ui/Button';
 import { Choices } from '@/ui/Choice';
@@ -200,15 +200,15 @@ export default function Settings() {
 
           <SectionTitle>Niveau</SectionTitle>
           <Text style={{ color: t.muted }}>
-            {LEVELS.find((l) => l.id === profile.level)?.label}
+            {profile.cefr
+              ? `Niveau estimé : ${profile.cefr}`
+              : 'Débutant (parcours depuis le début)'}
           </Text>
-          {profile.level !== 'debutant' && (
-            <Button
-              label="Refaire le test de placement"
-              onPress={() => router.push('/placement')}
-              secondary
-            />
-          )}
+          <Button
+            label="Refaire le quiz de niveau"
+            onPress={() => router.push('/quiz?n=12')}
+            secondary
+          />
 
           <SectionTitle>Rétention visée</SectionTitle>
           <Text style={{ color: t.muted, fontSize: 14 }}>

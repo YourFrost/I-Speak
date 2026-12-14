@@ -69,16 +69,28 @@ describe('base de données', () => {
   const pack = validatePack({
     ...require('../../../packs/test.pack.json'),
   });
-  it('un pack sans chapitre donne zéro vue', async () => {
+  it('le pack de test donne deux chapitres : le premier en cours, le second verrouillé', async () => {
     const db = await createTestDb();
     await installPack(db, pack);
-    expect(await loadChapterViews(db, 'it')).toEqual([]);
+    const v = await loadChapterViews(db, 'it');
+    expect(v.map((x) => x.state)).toEqual(['current', 'locked']);
+  });
+  it('le chapitre de départ du profil marque les précédents comme validés', async () => {
+    const db = await createTestDb();
+    await installPack(db, pack);
+    await db.run(
+      "INSERT INTO profiles (lang,goal,level,daily_minutes,placement_done,created_at,start_chapter) VALUES ('it','voyage','notions',10,1,0,'c2')",
+    );
+    const v = await loadChapterViews(db, 'it');
+    expect(v.map((x) => x.state)).toEqual(['done', 'current']);
   });
   it('les mots d’une carte en révision sont acquis, les chapitres ouverts mémorisés', async () => {
     const db = await createTestDb();
     await installPack(db, pack);
     expect((await acquiredWordIds(db, 'it')).size).toBe(0);
-    await db.run("UPDATE cards SET state=2 WHERE lang='it' AND sentence_id='s1'");
+    await db.run("UPDATE cards SET state=2, stability=0.4 WHERE lang='it' AND sentence_id='s1'");
+    expect((await acquiredWordIds(db, 'it')).size).toBe(0); // phrase ratée : rien d'acquis
+    await db.run("UPDATE cards SET stability=3.1 WHERE lang='it' AND sentence_id='s1'");
     expect((await acquiredWordIds(db, 'it')).size).toBeGreaterThan(0);
     await openChapter(db, 'it', 'c1', 1);
     await openChapter(db, 'it', 'c1', 2);
