@@ -35,6 +35,8 @@ const s = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 14,
     borderWidth: 1,
+    minHeight: 52,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   label: { fontSize: 18, fontWeight: '600' },

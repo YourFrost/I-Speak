@@ -3,7 +3,15 @@
 Application Android d'apprentissage de langues : gratuite, sans pub, hors ligne, sans compte.
 Répétition espacée (FSRS), rappel actif, phrases en contexte. Première langue : l'italien (pour francophones).
 
-> État : jalon 2 (session complète : révisions, nouveautés, 5 types d'exercices, audio, écoute finale, mots retenus), avec un petit pack de test de 24 mots / 26 phrases.
+> État : tous les jalons de la v1 sont en place. Pack italien v0.2 : 316 mots, 650 phrases (Tatoeba), 1 leçon de prononciation, 8 notes de grammaire, 11 faux amis, 8 dialogues d'écoute.
+> Le contenu rédigé n'a pas été relu par un humain : voir `docs/RELECTURE.md`.
+
+## Ce que fait l'appli
+
+Onboarding (langue, objectif, niveau + mini test de placement, temps quotidien) → bouton unique « Commencer la session » :
+révisions dues, nouvelles phrases (i+1, mots par ordre de fréquence), puis courte écoute. Exercices : découverte, traduction
+fr→langue au clavier, dictée, texte à trous, shadowing. Correction tolérante (casse, ponctuation, accents signalés sans pénalité),
+une seule mesure de progrès : « mots retenus ». Export/import de la progression, rappel quotidien (Android), thème clair/sombre.
 
 ## Version web (développement rapide)
 
@@ -73,3 +81,28 @@ L'APK ne cible que les téléphones 64 bits ARM (tous les modèles récents) pou
 1. GitHub → onglet **Actions** → workflow **Build APK** → ouvrir le dernier run **réussi** (coche verte).
 2. En bas de la page : section **Artifacts** → télécharger `i-speak-apk` (zip contenant `app-release.apk`).
 3. Si un run est annulé ou si « Re-run » n'est pas proposé, il suffit d'un nouveau push sur la branche : le workflow se relance seul.
+
+## Ajouter une langue (sans toucher au code)
+
+1. Produire `packs/xx.pack.json` au format décrit dans `docs/PACK_FORMAT.md` (le validateur `src/packs/validate.ts` vérifie tout).
+2. L'ajouter à la liste de `packs/index.ts`.
+3. L'onboarding la propose ; la progression est stockée séparément par langue.
+
+Le pack italien est généré par `tools/pack-it/` (Python, hors appli) à partir de Tatoeba et d'une liste de fréquence ;
+voir `tools/pack-it/REPORT.md` et `tools/pack-it/CREDITS.md`. Pour le régénérer :
+
+```bash
+cd tools/pack-it && python3 -m venv .venv && .venv/bin/pip install simplemma
+# placer dans data/ : ita_sentences_detailed.tsv.bz2, fra_sentences.tsv.bz2, ita-fra_links.tsv.bz2 (downloads.tatoeba.org) et it_50k.txt (hermitdave/FrequencyWords)
+.venv/bin/python -I build_pack.py --words 330 --sentences 650
+```
+
+## Qualité et accessibilité
+
+- Tests : moteur (FSRS, correction, sélection), base SQLite (natif et sql.js), écrans via le routeur, contrastes WCAG AA des thèmes, extensibilité (pack factice), performance sur le pack complet.
+- Polices : tailles relatives au réglage système, cibles tactiles ≥ 48 dp, libellés d'accessibilité sur les boutons.
+- Données : tout reste sur l'appareil. Licences et auteurs : écran « À propos » + `tools/pack-it/CREDITS.md`.
+
+## À vérifier uniquement sur téléphone (APK)
+
+Voix italienne réellement installée (et bandeau d'installation de voix), notification quotidienne, partage du fichier d'export, installation de l'APK par-dessus une version précédente.

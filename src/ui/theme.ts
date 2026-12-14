@@ -22,7 +22,7 @@ export const light: Theme = {
   primary: '#2a5d4f',
   onPrimary: '#ffffff',
   ok: '#1f7a4d',
-  warn: '#a86a00',
+  warn: '#8f5700',
   bad: '#b3261e',
   border: '#e2ddd5',
 };
