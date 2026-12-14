@@ -16,38 +16,38 @@
     },
     {
      "text": "« c » devant e/i se prononce « tch » ; ailleurs « k ».",
-     "it": "ciao, cena, casa, che",
-     "fr": "tchao, tchéna, kaza, ké"
+     "fr": "tchao, tchéna, kaza, ké",
+     "ex": "ciao, cena, casa, che"
     },
     {
      "text": "« g » devant e/i se prononce « dj » ; ailleurs comme dans « gare ».",
-     "it": "gelato, gente, gatto, ghiaccio",
-     "fr": "djélato, djénté, gatto, guiatcho"
+     "fr": "djélato, djénté, gatto, guiatcho",
+     "ex": "gelato, gente, gatto, ghiaccio"
     },
     {
      "text": "« ch » et « gh » servent à garder le son dur devant e/i.",
-     "it": "che, chi, spaghetti, ghiaccio"
+     "ex": "che, chi, spaghetti, ghiaccio"
     },
     {
      "text": "« sc » devant e/i se prononce comme « ch » français ; « sch » devant e/i = « sk ».",
-     "it": "scena, pesce, scherzo",
-     "fr": "chéna, péché, skertso"
+     "fr": "chéna, péché, skertso",
+     "ex": "scena, pesce, scherzo"
     },
     {
      "text": "« gn » = « gn » de « montagne » ; « gli » = « ill » de « bouillon » (le son [ʎ]).",
-     "it": "bagno, famiglia, figlio"
+     "ex": "bagno, famiglia, figlio"
     },
     {
      "text": "« z » se prononce « ts » ou « dz » ; « h » ne se prononce jamais.",
-     "it": "grazie, pizza, ho, hanno"
+     "ex": "grazie, pizza, ho, hanno"
     },
     {
      "text": "Les consonnes doubles se prononcent vraiment doubles : on tient le son un instant. Elles changent le sens.",
-     "it": "pena / penna, caro / carro, sete / sette"
+     "ex": "pena / penna, caro / carro, sete / sette"
     },
     {
      "text": "L’accent tonique tombe le plus souvent sur l’avant-dernière syllabe. Quand il tombe sur la dernière, il est écrit.",
-     "it": "parlare, città, perché, papà"
+     "ex": "parlare, città, perché, papà"
     }
    ]
   }

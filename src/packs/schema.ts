@@ -56,7 +56,7 @@ export interface PackFalseFriend {
 export interface PackLesson {
   id: string;
   title: string;
-  blocks: { text: string; it?: string; fr?: string }[];
+  blocks: { text: string; ex?: string; fr?: string }[];
   reviewed?: boolean;
 }
 export interface PackDialogue {

@@ -5,28 +5,35 @@ from pathlib import Path
 
 from .corpus import Candidate, lemma_ranks, load_links, load_sentences
 from .select import Selection, select
-from .text import lemmas_of_sentence, tokens
+from .lang import LangSpec
 
-# Mots à ne pas proposer à une apprenante (vulgarités, sujets durs) ; liste volontairement courte.
-BLACKLIST = {"merda", "cazzo", "puttana", "troia", "stronzo", "stronza", "fottere", "uccidere", "morto", "morire",
-             "sesso", "stupro", "suicidio", "bastardo", "coglione", "porco", "ammazzare", "guerra", "droga", "sangue", "diavolo", "morta", "ammazzare", "sparare", "agente"}
-LEVELS = [(300, "A1"), (800, "A2"), (10**9, "B1")]
+def level_for_rank(rank: int, spec: LangSpec) -> str:
+    return next(lv for limit, lv in spec.ranges if rank <= limit)
 
-def level_for_rank(rank: int) -> str:
-    return next(lv for limit, lv in LEVELS if rank <= limit)
+def sentence_lemmas(spec: LangSpec, text: str) -> list[str] | None:
+    """Lemmes (sans doublon, dans l'ordre) ; None si un mot est inconnu."""
+    out: list[str] = []
+    for t in spec.mod.tokens(text):
+        lems = spec.mod.lemmas_of_token(t)
+        if lems is None:
+            return None
+        for l in lems:
+            if l not in out:
+                out.append(l)
+    return out
 
-def build_candidates(data: Path) -> list[Candidate]:
-    links = load_links(str(data / "ita-fra_links.tsv.bz2"))
-    ita = load_sentences(str(data / "ita_sentences_detailed.tsv.bz2"), set(links), detailed=True)
+def build_candidates(data: Path, spec: LangSpec) -> list[Candidate]:
+    links = load_links(str(data / f"{spec.tatoeba}-fra_links.tsv.bz2"))
+    ita = load_sentences(str(data / f"{spec.tatoeba}_sentences_detailed.tsv.bz2"), set(links), detailed=True)
     fr_ids = {f for i in ita for f in links[i]}
     fra = load_sentences(str(data / "fra_sentences.tsv.bz2"), fr_ids, detailed=False)
     out: list[Candidate] = []
     for sid, (text, author) in ita.items():
-        toks = tokens(text)
-        if not 2 <= len(toks) <= 10 or re.search(r"\d", text) or set(toks) & BLACKLIST:
+        toks = spec.mod.tokens(text)
+        if not 2 <= len(toks) <= 10 or re.search(r"\d", text) or set(toks) & spec.blacklist:
             continue
-        lemmas = lemmas_of_sentence(text)
-        if not lemmas or set(lemmas) & BLACKLIST:
+        lemmas = sentence_lemmas(spec, text)
+        if not lemmas or set(lemmas) & spec.blacklist:
             continue
         frs = [fra[f][0] for f in links[sid] if f in fra]
         if not frs:
@@ -37,18 +44,18 @@ def build_candidates(data: Path) -> list[Candidate]:
     seen: set[str] = set()
     uniq = []
     for c in sorted(out, key=lambda c: (c.author is None, c.id)):
-        key = " ".join(tokens(c.text))
+        key = " ".join(spec.mod.tokens(c.text))
         if key not in seen:
             seen.add(key)
             uniq.append(c)
     return uniq
 
-def run_selection(data: Path, n_words: int, n_sentences: int) -> tuple[Selection, dict[str, int]]:
-    ranks = lemma_ranks(str(data / "it_50k.txt"))
-    cands = build_candidates(data)
+def run_selection(data: Path, spec: LangSpec, n_words: int, n_sentences: int) -> tuple[Selection, dict[str, int]]:
+    ranks = lemma_ranks(str(data / spec.freq_file), spec)
+    cands = build_candidates(data, spec)
     return select(cands, ranks, n_words, n_sentences), ranks
 
-def assemble(sel: Selection, ranks: dict[str, int], glosses: dict[str, str], theme_map: dict, themes: list,
+def assemble(spec: LangSpec, sel: Selection, ranks: dict[str, int], glosses: dict[str, str], theme_map: dict, themes: list,
              pack_version: str, attributions: list) -> dict:
     missing = [w for w in sel.vocab if w not in glosses]
     if missing:
@@ -58,7 +65,7 @@ def assemble(sel: Selection, ranks: dict[str, int], glosses: dict[str, str], the
     for w in sel.vocab:
         r = ranks[w]
         words.append({"id": f"w{r}", "lemma": w, "rank": r, "themes": [lemma_theme.get(w, "base")],
-                      "level": level_for_rank(r), "gloss": glosses[w]})
+                      "level": level_for_rank(r, spec), "gloss": glosses[w]})
     by_lemma = {w["lemma"]: w for w in words}
     sentences = []
     for n, c in enumerate(sel.sentences, 1):
@@ -69,7 +76,7 @@ def assemble(sel: Selection, ranks: dict[str, int], glosses: dict[str, str], the
                           "level": lv, "themes": th, "sourceId": f"tatoeba:{c.id}"})
     return {
         "formatVersion": 1, "packVersion": pack_version,
-        "meta": {"lang": "it", "name": "Italien", "nativeName": "Italiano", "ttsLocale": "it-IT",
+        "meta": {"lang": spec.code, "name": spec.name, "nativeName": spec.native_name, "ttsLocale": spec.tts_locale,
                  "script": "latin", "sourceLang": "fr", "attributions": attributions},
         "themes": themes, "words": words, "sentences": sentences,
     }

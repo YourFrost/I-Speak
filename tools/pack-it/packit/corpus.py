@@ -4,9 +4,6 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-from .text import lemma_of
-
-FORM_RE = re.compile(r"^[a-zàèéìòóùç']+$")
 
 @dataclass
 class Candidate:
@@ -17,16 +14,16 @@ class Candidate:
     n_tokens: int
     lemmas: list[str]
 
-def lemma_ranks(freq_path: str) -> dict[str, int]:
+def lemma_ranks(freq_path: str, spec) -> dict[str, int]:
     """Rang (1 = le plus fréquent) de chaque lemme, en agrégeant les fréquences des formes."""
     counts: Counter[str] = Counter()
     with open(freq_path, encoding="utf-8") as f:
         for line in f:
             parts = line.split()
-            if len(parts) != 2 or not FORM_RE.match(parts[0]):
+            if len(parts) != 2 or not spec.form_re.match(parts[0]):
                 continue
-            lem = lemma_of(parts[0])
-            if lem:
+            lems = spec.mod.lemmas_of_token(parts[0])
+            for lem in lems or []:
                 counts[lem] += int(parts[1])
     ordered = [lem for lem, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
     return {lem: i + 1 for i, lem in enumerate(ordered)}

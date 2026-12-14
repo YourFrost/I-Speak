@@ -1,0 +1,356 @@
+{
+ "lessons": [
+  {
+   "id": "prononciation",
+   "title": "Prononciation : les pièges pour un francophone",
+   "reviewed": false,
+   "blocks": [
+    {
+     "text": "L’anglais ne s’écrit pas comme il se prononce : on apprend le son de chaque mot, pas seulement ses lettres. Écoute toujours avant de répéter."
+    },
+    {
+     "text": "Le « th » n’existe pas en français. Pour « think », place la langue entre les dents et souffle (comme un « s » mou). Pour « this », même position mais en faisant vibrer la voix (comme un « z » mou).",
+     "fr": "souffle : think, thank ; voix : this, that",
+     "ex": "think, thank, this, that, the"
+    },
+    {
+     "text": "Le « h » est aspiré : on expire franchement, comme un petit souffle. Il ne faut pas l’avaler comme en français.",
+     "ex": "he, have, home, hello, hand"
+    },
+    {
+     "text": "Le « r » anglais ne se prononce pas au fond de la gorge : la langue se recourbe sans toucher le palais.",
+     "ex": "right, red, really, around"
+    },
+    {
+     "text": "Le son « i » est double : court dans « ship » (comme « i »), long dans « sheep » (comme « i » tenu). Le sens change.",
+     "ex": "ship / sheep, live / leave, it / eat"
+    },
+    {
+     "text": "Le « -ed » du passé se prononce de trois façons : « t » (looked), « d » (played) ou « id » (wanted, needed).",
+     "ex": "looked, played, wanted"
+    },
+    {
+     "text": "Beaucoup de voyelles non accentuées deviennent un son neutre, très court, le « schwa » : l’anglais n’articule pas tout. C’est le rythme de la phrase qui compte, avec des syllabes fortes et d’autres très faibles.",
+     "ex": "about, family, banana"
+    },
+    {
+     "text": "Lettres muettes fréquentes : « k » dans « know », « w » dans « write », « gh » dans « night », « l » dans « walk ».",
+     "ex": "know, write, night, walk, talk"
+    },
+    {
+     "text": "Dans la phrase, le mot important est accentué, les petits mots (to, of, a, the) sont à peine prononcés. Tente d’imiter la mélodie en répétant à voix haute (shadowing)."
+    }
+   ]
+  }
+ ],
+ "grammarNotes": [
+  {
+   "id": "be-have",
+   "title": "To be et to have",
+   "reviewed": false,
+   "body": "To be : I am, you are, he/she/it is, we are, you are, they are. To have : I have, you have, he/she/it has, we have, they have. Contractions très courantes à l’oral : I’m, you’re, he’s, we’re… et I’ve, you’ve… Attention : en anglais, l’âge et la faim s’expriment avec « be » (I am twenty, I am hungry), pas « have »."
+  },
+  {
+   "id": "pronoms-sujet",
+   "title": "Le pronom sujet est obligatoire",
+   "reviewed": false,
+   "body": "Contrairement à l’italien, l’anglais exige toujours un sujet : « It’s cold » (Il fait froid), « There is a problem » (Il y a un problème). Le verbe ne change presque pas : seule la 3e personne du singulier ajoute -s au présent (he works)."
+  },
+  {
+   "id": "articles",
+   "title": "Les articles : a, an, the",
+   "reviewed": false,
+   "body": "« a » devant un son consonne (a car), « an » devant un son voyelle (an apple, an hour). « the » vaut le, la, les. Pas d’article devant les noms au sens général : « I like music », « Life is hard »."
+  },
+  {
+   "id": "present-simple",
+   "title": "Le présent simple et do",
+   "reviewed": false,
+   "body": "Négation et question se font avec l’auxiliaire « do » : « I don’t know », « Do you want it? », « She doesn’t like it » (après doesn’t, le verbe perd son -s). Réponse courte : « Yes, I do. / No, I don’t. »"
+  },
+  {
+   "id": "present-continu",
+   "title": "Présent simple ou présent continu",
+   "reviewed": false,
+   "body": "Habitudes et vérités : présent simple (I work in a school). Action en cours : be + verbe en -ing (I’m working now). Le français emploie le même présent pour les deux, d’où des confusions fréquentes."
+  },
+  {
+   "id": "ordre-mots",
+   "title": "L’ordre des mots",
+   "reviewed": false,
+   "body": "Sujet – verbe – complément : « I see you ». L’adjectif se place avant le nom et ne s’accorde jamais : « a big house », « big houses »."
+  },
+  {
+   "id": "pluriel-possessifs",
+   "title": "Pluriel, possessifs et pronoms compléments",
+   "reviewed": false,
+   "body": "Pluriel régulier en -s (a friend, two friends) avec des irréguliers courants : man/men, woman/women, child/children. Possessifs : my, your, his, her, our, their selon le possesseur, pas selon l’objet : « his mother », « her father ». Compléments : me, you, him, her, it, us, them."
+  },
+  {
+   "id": "passe",
+   "title": "Le passé simple (prétérit)",
+   "reviewed": false,
+   "body": "Verbes réguliers : verbe + -ed (I wanted). Beaucoup de verbes courants sont irréguliers et s’apprennent par cœur : go → went, see → saw, have → had, make → made, take → took, come → came. Négation et question avec « did » : « I didn’t go », « Did you see it? »."
+  },
+  {
+   "id": "structures",
+   "title": "Premières structures utiles",
+   "reviewed": false,
+   "body": "Vouloir : I want + nom / I want to + verbe. Il y a : there is (singulier), there are (pluriel). Demander poliment : Can I…? / Could you…? / Would you like…? Avec « please » on adoucit. Question avec « what / where / when / who / why / how » placé en tête : Where do you live?"
+  },
+  {
+   "id": "politesse",
+   "title": "Politesse : pas de tu / vous",
+   "reviewed": false,
+   "body": "« You » sert pour tu et vous : pas de vouvoiement grammatical. La politesse passe par le ton et des formules : please, thank you, excuse me, sorry, could you…, would you mind…. Sir et ma’am (madam) sont des formules de respect appuyées."
+  }
+ ],
+ "falseFriends": [
+  {
+   "id": "actually",
+   "target": "actually",
+   "pitfallFr": "« actually » veut dire « en fait », pas « actuellement ». « Actuellement » = currently / at the moment."
+  },
+  {
+   "id": "library",
+   "target": "library",
+   "pitfallFr": "« library » est une bibliothèque, pas une librairie (= bookshop / bookstore)."
+  },
+  {
+   "id": "sensible",
+   "target": "sensible",
+   "pitfallFr": "« sensible » veut dire raisonnable, pas sensible. « Sensible » (émotif) = sensitive."
+  },
+  {
+   "id": "eventually",
+   "target": "eventually",
+   "pitfallFr": "« eventually » veut dire « finalement, à la fin », pas « éventuellement » (= possibly / if necessary)."
+  },
+  {
+   "id": "location",
+   "target": "location",
+   "pitfallFr": "« location » signifie emplacement, lieu ; pas la location d’un logement (= rental)."
+  },
+  {
+   "id": "attend",
+   "target": "attend",
+   "pitfallFr": "« attend » veut dire assister à, pas attendre. Attendre = wait (for)."
+  },
+  {
+   "id": "pretend",
+   "target": "pretend",
+   "pitfallFr": "« pretend » veut dire faire semblant, pas prétendre. Prétendre = claim."
+  },
+  {
+   "id": "college",
+   "target": "college",
+   "pitfallFr": "« college » est une université ou un établissement d’enseignement supérieur, pas un collège (= middle school)."
+  },
+  {
+   "id": "lecture",
+   "target": "lecture",
+   "pitfallFr": "« lecture » est un cours magistral ou une conférence ; une lecture = reading."
+  },
+  {
+   "id": "journey",
+   "target": "journey",
+   "pitfallFr": "« journey » est un voyage ou un trajet, pas une journée (= day)."
+  },
+  {
+   "id": "chance",
+   "target": "chance",
+   "pitfallFr": "« chance » signifie occasion ou possibilité, pas bonne fortune. « Bonne chance » = good luck."
+  },
+  {
+   "id": "sympathetic",
+   "target": "sympathetic",
+   "pitfallFr": "« sympathetic » veut dire compatissant, pas sympathique. Sympathique = nice."
+  }
+ ],
+ "listening": [
+  {
+   "id": "cafe",
+   "title": "At the café",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Good morning! What can I get you?",
+     "fr": "Bonjour ! Qu’est-ce que je vous sers ?"
+    },
+    {
+     "text": "A coffee, please.",
+     "fr": "Un café, s’il vous plaît."
+    },
+    {
+     "text": "Anything else?",
+     "fr": "Autre chose ?"
+    },
+    {
+     "text": "No, thank you. How much is it?",
+     "fr": "Non, merci. C’est combien ?"
+    }
+   ]
+  },
+  {
+   "id": "introductions",
+   "title": "Introductions",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Hi, I'm Mark. What's your name?",
+     "fr": "Salut, je suis Mark. Comment tu t’appelles ?"
+    },
+    {
+     "text": "I'm Anna. Nice to meet you.",
+     "fr": "Je suis Anna. Enchantée."
+    },
+    {
+     "text": "Are you from London?",
+     "fr": "Tu viens de Londres ?"
+    },
+    {
+     "text": "No, I'm French.",
+     "fr": "Non, je suis française."
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "title": "Asking the way",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Excuse me, where is the station?",
+     "fr": "Excusez-moi, où est la gare ?"
+    },
+    {
+     "text": "Go straight on, then turn left.",
+     "fr": "Allez tout droit, puis tournez à gauche."
+    },
+    {
+     "text": "Is it far?",
+     "fr": "C’est loin ?"
+    },
+    {
+     "text": "No, it's five minutes on foot.",
+     "fr": "Non, c’est à cinq minutes à pied."
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "title": "At the restaurant",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "A table for two, please.",
+     "fr": "Une table pour deux, s’il vous plaît."
+    },
+    {
+     "text": "Of course. This way, please.",
+     "fr": "Bien sûr. Par ici, je vous prie."
+    },
+    {
+     "text": "Can we have the bill, please?",
+     "fr": "Pouvons-nous avoir l’addition, s’il vous plaît ?"
+    },
+    {
+     "text": "Right away.",
+     "fr": "Tout de suite."
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "title": "At the hotel",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Good evening. I have a reservation.",
+     "fr": "Bonsoir. J’ai une réservation."
+    },
+    {
+     "text": "What's your name, please?",
+     "fr": "Quel est votre nom, s’il vous plaît ?"
+    },
+    {
+     "text": "Rossi. A room for two nights.",
+     "fr": "Rossi. Une chambre pour deux nuits."
+    },
+    {
+     "text": "Here is your key.",
+     "fr": "Voici votre clé."
+    }
+   ]
+  },
+  {
+   "id": "station",
+   "title": "At the station",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "A ticket to London, please.",
+     "fr": "Un billet pour Londres, s’il vous plaît."
+    },
+    {
+     "text": "Single or return?",
+     "fr": "Aller simple ou aller-retour ?"
+    },
+    {
+     "text": "Single. What time is the train?",
+     "fr": "Aller simple. À quelle heure est le train ?"
+    },
+    {
+     "text": "At half past ten.",
+     "fr": "À dix heures et demie."
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "In a shop",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Can I help you?",
+     "fr": "Puis-je vous aider ?"
+    },
+    {
+     "text": "Yes, I'm looking for a gift.",
+     "fr": "Oui, je cherche un cadeau."
+    },
+    {
+     "text": "How about this one?",
+     "fr": "Et celui-ci ?"
+    },
+    {
+     "text": "I like it. I'll take it.",
+     "fr": "Il me plaît. Je le prends."
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "On the phone",
+   "reviewed": false,
+   "lines": [
+    {
+     "text": "Hello? Who's speaking?",
+     "fr": "Allô ? Qui est à l’appareil ?"
+    },
+    {
+     "text": "It's Luke. Is Maria there?",
+     "fr": "C’est Luke. Maria est là ?"
+    },
+    {
+     "text": "No, she's out. Can I take a message?",
+     "fr": "Non, elle est sortie. Puis-je prendre un message ?"
+    },
+    {
+     "text": "No, I'll call back later. Thanks!",
+     "fr": "Non, je rappellerai plus tard. Merci !"
+    }
+   ]
+  }
+ ]
+}

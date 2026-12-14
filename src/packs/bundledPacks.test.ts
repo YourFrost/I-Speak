@@ -1,9 +1,12 @@
 import { validatePack } from './validate';
 
-const pack = validatePack(require('../../packs/it.pack.json'));
-
-describe('pack italien', () => {
+describe.each([
+  ['it', require('../../packs/it.pack.json')],
+  ['en', require('../../packs/en.pack.json')],
+])('pack %s', (lang, raw) => {
+  const pack = validatePack(raw);
   it('est assez fourni', () => {
+    expect(pack.meta.lang).toBe(lang);
     expect(pack.words.length).toBeGreaterThanOrEqual(300);
     expect(pack.sentences.length).toBeGreaterThanOrEqual(600);
   });

@@ -45,7 +45,7 @@ Un pack est un fichier JSON : le moteur ne contient rien de spécifique à une l
     {
       "id": "…",
       "title": "…",
-      "blocks": [{ "text": "…", "it": "…", "fr": "…" }],
+      "blocks": [{ "text": "…", "ex": "…", "fr": "…" }],
       "reviewed": false,
     },
   ],

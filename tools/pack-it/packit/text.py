@@ -75,3 +75,7 @@ def lemmas_of_sentence(sentence: str) -> list[str] | None:
         if lem not in out:
             out.append(lem)
     return out
+
+def lemmas_of_token(form: str) -> list[str] | None:
+    lem = lemma_of(form)
+    return None if lem is None else [lem]

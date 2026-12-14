@@ -76,11 +76,11 @@ export default function Lessons() {
           {l.blocks.map((b, i) => (
             <View key={i} style={{ marginBottom: 10 }}>
               <Text style={[s.body, { color: t.text }]}>{b.text}</Text>
-              {b.it ? (
+              {b.ex ? (
                 <>
-                  <Text style={[s.ex, { color: t.text }]}>{b.it}</Text>
+                  <Text style={[s.ex, { color: t.text }]}>{b.ex}</Text>
                   {b.fr ? <Text style={{ color: t.muted }}>{b.fr}</Text> : null}
-                  <SpeakButtons text={b.it.replace(/,/g, '.')} locale={ctx.ttsLocale} />
+                  <SpeakButtons text={b.ex.replace(/,/g, '.')} locale={ctx.ttsLocale} />
                 </>
               ) : null}
             </View>

@@ -7,7 +7,9 @@ import { validatePack } from '@/packs/validate';
  * grâce à la condition sur NODE_ENV, résolue à la compilation).
  */
 const RAW: unknown[] =
-  process.env.NODE_ENV === 'test' ? [require('./test.pack.json')] : [require('./it.pack.json')];
+  process.env.NODE_ENV === 'test'
+    ? [require('./test.pack.json')]
+    : [require('./it.pack.json'), require('./en.pack.json')];
 
 export function loadBundledPacks(): Pack[] {
   return RAW.map(validatePack);
