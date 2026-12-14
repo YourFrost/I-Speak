@@ -1,0 +1,15 @@
+{"themes":[
+ {"id":"base","label":"Bases","goals":["voyage","conversation","lecture","travail"]},
+ {"id":"voyage","label":"Voyage et déplacements","goals":["voyage","conversation"]},
+ {"id":"famille","label":"Famille et proches","goals":["conversation","lecture"]},
+ {"id":"quotidien","label":"Vie quotidienne","goals":["voyage","conversation","lecture"]},
+ {"id":"travail","label":"Travail et école","goals":["travail","lecture"]},
+ {"id":"temps","label":"Temps et calendrier","goals":["voyage","conversation","travail"]}
+],
+"lemmas":{
+ "voyage":["via","strada","porto","arrivare","uscire","entrare","tornare","macchina","stanza","posto","terra","vicino","telefono","polizia","venire","andare","passo"],
+ "famille":["padre","madre","mamma","papà","figlio","figlia","fratello","sorella","moglie","marito","famiglia","bambino","ragazzo","ragazza","amico","donna","uomo","amore","amare"],
+ "quotidien":["casa","mangiare","bere","dormire","acqua","comprare","pagare","soldo","festa","sole","notte","sera","scuola","corpo","testa","mano","piede","occhio","faccia","cuore","leggere","giocare"],
+ "travail":["lavorare","dottore","capo","problema","affare","numero","funzionare","usare","servire","traduzione","importante","decidere","scuola"],
+ "temps":["oggi","ieri","giorno","settimana","mese","anno","tempo","minuto","ora","tardi","presto","momento","volta","prossimo","ultimo","primo"]
+}}
